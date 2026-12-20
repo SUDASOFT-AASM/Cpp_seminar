@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المصفوفات والسجلات في C++</title>
+<meta name="description" content="عرض تقديمي تفاعلي بالعربية عن المصفوفات والسجلات (Arrays وStructs) في C++ مع أكثر من 60 مثالاً محلولاً بمخرجات حقيقية.">
+<meta name="claude:search" content="عرض تقديمي تفاعلي بالعربية لسمنار أكاديمي عن المصفوفات والسجلات (Arrays وStructs) في لغة C++ بتسلسل مرجع الدورة: التصريح والثوابت والحروف والفرز الفقاعي والمصفوفات الثنائية وتمارين محلولة ثم السجلات والمؤشرات والتمرير للدوال والسجلات المركبة ومصفوفة السجلات. أكثر من 60 مثالاً بمخرجات حقيقية، ومساعد عائم اسمه بايت يمكن سحبه. تصميم داكن تقني.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D1117;--card:#161B22;--bd:#30363D;--blue:#58A6FF;--green:#3FB950;--tx:#E6EDF3;--mu:#8B949E;--amb:#f0b43a;--red:#ff7b72;--ar:'IBM Plex Sans Arabic',Cairo,system-ui,sans-serif;--mono:'JetBrains Mono','Fira Code',ui-monospace,Consolas,monospace;color-scheme:dark;--ms:128px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--ar);overflow-x:hidden}
+#pb{position:fixed;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--blue));transition:width .4s;z-index:7}
+.s{padding:74px 5vw 120px;display:none;flex-direction:column;gap:16px;min-height:100vh;justify-content:center;position:relative;z-index:1}
+.s.on{display:flex;animation:in .45s ease}
+#s1{justify-content:flex-end;background:linear-gradient(transparent 50%,#0D1117cc)}#s1 h1,#s1 p{text-shadow:0 2px 14px #000}#hero{flex:1;min-height:30vh}
+#cv{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:.3;transition:opacity .9s}body[data-p="0"] #cv{opacity:1}
+.s>*{max-width:1000px;width:100%;margin-inline:auto;flex-shrink:0}
+.on .r{animation:up .6s both;animation-delay:calc(var(--i,0)*.09s)}
+@keyframes in{from{opacity:0;transform:translateX(-30px)}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+h1{font-size:clamp(30px,6vw,56px);margin:0;color:var(--blue);line-height:1.3}
+h2{font-size:clamp(22px,3.6vw,34px);margin:0;color:var(--blue)}
+h2 small{color:var(--green);font:600 14px var(--mono);display:block;margin-bottom:4px}
+h4{margin:0 0 8px;color:var(--amb);font-size:16px}
+p{margin:0;line-height:1.9;color:var(--tx)}.mu{color:var(--mu)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px}
+.card h3{margin:0 0 6px;font-size:17px;color:var(--green)}
+.card ul{margin:0;padding-inline-start:20px;line-height:1.9}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+pre{margin:0;direction:ltr;text-align:left;font:13px/1.7 var(--mono);color:#c9d1d9;overflow-x:auto;background:#0b0f14;border:1px solid var(--bd);border-radius:10px;padding:12px 14px;tab-size:4}
+code{font-family:var(--mono);color:var(--green);direction:ltr;unicode-bidi:isolate}
+.cw{position:relative}.cp{position:absolute;top:6px;right:6px;font:600 11px var(--mono);color:var(--mu);background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:2px 8px;cursor:pointer;opacity:.0;transition:.2s}.cw:hover .cp,.cp:focus{opacity:1}
+.k{color:#ff7b72}.t{color:#79c0ff}.st{color:#a5d6ff}.cm{color:#8b949e;font-style:italic}.nu{color:#d2a8ff}.pp{color:#7ee787}
+.o b{display:block;font:600 12px var(--mono);color:var(--blue);margin:8px 0 4px;direction:ltr;text-align:left}
+.o pre{border-color:#1f6f35;background:#07110b;color:#7ee787;margin-top:0}
+.o pre .in{color:#ffd479;background:#ffd4791a;border-radius:3px}
+.o.er b{color:var(--red)}.o.er pre{border-color:#8b2c2c;background:#140a0a;color:#ffa198}
+.row{display:flex;gap:8px;direction:ltr;justify-content:center;flex-wrap:wrap}
+.cell{min-width:62px;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:6px 8px;text-align:center;font-family:var(--mono);cursor:pointer;transition:all .35s;animation:pop .5s both;display:flex;flex-direction:column;gap:2px}
+.cell small{color:var(--mu);font-size:11px}.cell b{font-size:20px;color:var(--tx)}.cell i{font-style:normal;font-size:10px;color:var(--mu)}
+.cell.hl{border-color:var(--blue);box-shadow:0 0 14px #58A6FF66;transform:translateY(-6px)}
+.cell.sw{border-color:var(--amb);box-shadow:0 0 14px #f0b43a88}
+.cell.ok b{color:var(--green)}.cell.nul b{color:#f0883e}.cell.bad{border-color:var(--red);box-shadow:0 0 14px #ff7b7266}
+.cell.mini{min-width:34px;padding:3px 4px}.cell.mini b{font-size:14px}
+.btn{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 14px;font:600 14px var(--ar);cursor:pointer}
+.btn:hover{border-color:var(--blue);color:var(--blue)}.btn.sm{padding:3px 11px;font-family:var(--mono)}
+.out{font:14px var(--mono);color:var(--green);direction:ltr;text-align:left;min-height:24px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border:1px solid var(--bd);padding:10px 12px;text-align:right}
+th{background:var(--card);color:var(--blue)}td:first-child{color:var(--green);font-weight:600}
+table.rec{direction:ltr;font-family:var(--mono);font-size:14px;max-width:560px;margin-inline:auto}table.rec th,table.rec td{text-align:center;padding:6px 10px}table.rec td:first-child{color:var(--blue)}
+#nav{position:fixed;top:3px;left:0;right:0;display:flex;gap:6px;justify-content:center;padding:8px;background:#0D1117ee;backdrop-filter:blur(8px);z-index:7;border-bottom:1px solid var(--bd);overflow-x:auto}#nav a{font:600 12px var(--mono);color:var(--mu);text-decoration:none;padding:4px 10px;border:1px solid var(--bd);border-radius:6px}#nav a.cur{color:var(--green);border-color:var(--green)}
+#bar{position:fixed;bottom:0;left:0;right:0;display:flex;gap:10px;justify-content:center;align-items:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 45%);z-index:7;pointer-events:none}#bar>*{pointer-events:auto}#cnt{font:13px var(--mono);color:var(--mu);min-width:64px;text-align:center}
+.tag{display:inline-block;font:600 13px var(--mono);border:1px solid var(--bd);border-radius:6px;padding:3px 8px;color:var(--blue);background:var(--card)}
+.ptr{font:13px var(--mono);color:var(--blue);direction:ltr;text-align:center}
+.warn{border-color:#8a5a14;background:#1d1608}.warn h3{color:var(--amb)}
+.wd{background:var(--card);border:1px dashed var(--bd);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.wd>b.ttl{font:600 13px var(--ar);color:var(--amb)}
+.inp{background:#0b0f14;color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:6px 10px;font:15px var(--mono);direction:ltr;width:220px;max-width:100%}.inp:focus{outline:1px solid var(--blue)}
+.ctl{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;direction:ltr;font:14px var(--mono)}
+/* تبويبات الأمثلة */
+.ex{display:flex;flex-direction:column;gap:10px;background:#0f141b;border:1px solid var(--bd);border-radius:14px;padding:12px}
+.ex>.hd{font:700 14px var(--ar);color:var(--amb)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tb{background:var(--card);color:var(--mu);border:1px solid var(--bd);border-radius:8px;padding:5px 12px;font:600 13px var(--ar);cursor:pointer}
+.tb:hover{color:var(--tx);border-color:var(--blue)}.tb.on{color:#fff;background:#1f6f35;border-color:var(--green)}.tb.er{border-style:dashed}
+.pn{display:none;flex-direction:column;gap:8px}.pn.on{display:flex;animation:in .3s ease}
+.pn>p{font-size:15px;line-height:1.8}
+.key{display:inline-block;font:12px var(--mono);color:#ffd479;background:#ffd4791a;border-radius:3px;padding:0 6px}
+/* بايت */
+#mas{position:fixed;left:0;top:0;width:var(--ms);z-index:6;direction:ltr;will-change:transform;touch-action:none}
+#mw{width:var(--ms);height:var(--ms);position:relative}
+#mc{width:100%;height:100%;display:block;cursor:grab;touch-action:none}#mas.drag #mc{cursor:grabbing}
+#mfb{display:none;font-size:calc(var(--ms)*.6);line-height:var(--ms);text-align:center;cursor:grab}
+#msh{position:absolute;left:50%;bottom:-6px;width:60%;height:10px;margin-left:-30%;background:radial-gradient(#000a,#0000 70%);transition:transform .1s}
+#mctl{display:flex;gap:4px;justify-content:center;margin-top:8px;opacity:.55;transition:.2s}#mas:hover #mctl,#mas.drag #mctl{opacity:1}
+#mctl button{background:var(--card);border:1px solid var(--bd);border-radius:999px;color:var(--tx);cursor:pointer;font-size:13px;padding:2px 8px;line-height:1.4}#mctl button.on{border-color:var(--green);background:#1f6f35}
+#bb{position:absolute;display:grid;background:var(--card);border:1px solid var(--blue);border-radius:14px;padding:8px 12px;font-size:13.5px;line-height:1.7;width:max-content;max-width:min(250px,70vw);direction:rtl;opacity:0;transform:scale(.85);transform-origin:bottom center;transition:opacity .3s,transform .3s;pointer-events:none;box-shadow:0 6px 24px #0008}
+#bb.show{opacity:1;transform:none}#bb>*{grid-area:1/1}#bb .gh{visibility:hidden}
+#mas.hid{display:none}#mshow{display:none;position:fixed;left:10px;bottom:62px;z-index:6}#mshow.on{display:block}
+body.noanim .on .r{animation:none}
+@media(max-width:600px){:root{--ms:92px}.s{padding-top:64px}}
+@media (prefers-reduced-motion:reduce){.on .r,.s.on,.pn.on{animation:none}}
+
+body.intro .s,body.intro #nav,body.intro #bar,body.intro #pb,body.intro #mas,body.intro #mshow{visibility:hidden}
+#istart{position:fixed;left:50%;bottom:calc(8vh + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;background:linear-gradient(90deg,#238636,#3FB950);color:#fff;border:0;border-radius:12px;padding:12px 34px;font:700 18px var(--ar);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .8s}
+body.intro #istart.rdy{opacity:1;pointer-events:auto;animation:ipl 1.6s ease-in-out infinite}
+body:not(.intro) #istart{display:none}
+@keyframes ipl{50%{box-shadow:0 0 22px #3FB950aa}}
+</style>
+</head>
+<body class="intro">
+<button id="istart">ابدأ ◀</button>
+<canvas id="cv"></canvas>
+<div id="mas"><div id="bb" role="status" aria-live="polite"></div><div id="mw" title="اسحبني!"><canvas id="mc"></canvas><div id="mfb">🤖</div></div><div id="msh"></div><div id="mctl"><button id="mt" title="كلمة جديدة">💬</button><button id="mf" title="اتبع المؤشر">🧲</button><button id="mh" title="إخفاء">✕</button></div></div>
+<button class="btn" id="mshow">🤖 بايت</button>
+<div id="pb"></div>
+<div id="bar"><button class="btn" id="pv">▶ السابق</button><span id="cnt">1 / 18</span><button class="btn" id="nx">التالي ◀</button></div>
+<section class="s on" id="s1"><div class="r" id="hero"></div>
+<h1 class="r" style="text-align:center">المصفوفات والسجلات<br>في لغة C++</h1>
+<p class="r mu" style="text-align:center">من المتغيّر المفرد إلى هياكل البيانات</p></section>
+<section class="s" id="s2"><h2 class="r"><small>01 / التمهيد</small>لماذا نحتاج إلى تنظيم البيانات؟</h2><div class="g r"><div class="card "><h3>المشكلة</h3><p class="">لحساب مجموع 100 درجة، هل نصرّح بمئة متغيّر <code>a1 … a100</code>؟</p><pre class="code ">int a1, a2, a3, /* ... */ a100;</pre></div><div class="card "><h3>الحل الأول: المصفوفة</h3><p class="">اسم واحد، ونوع واحد، وخانات متتالية يُميَّز بينها بالدليل.</p></div><div class="card "><h3>الحل الثاني: السجل</h3><p class="">حين تختلف أنواع البيانات (اسم، أعداد، معدّل) نجمعها تحت اسم واحد.</p></div></div><p class="r">بدل مئة متغيّر نكتب مصفوفة واحدة ونمرّ عليها بحلقة <code>for</code>: الدليل <code>i</code> يتغيّر والاسم ثابت. وهذا سر قوة المصفوفة: نحوّل التكرار في البيانات إلى تكرار في الحلقة.</p><div class="ex r"><div class="hd">▶ أمثلة محلولة (اختر مثالاً)</div><div class="tabs"><button class="tb on" data-t="p_motiv_sum">مجموع 10 أعداد</button><button class="tb" data-t="p_motiv_rev">الطباعة بالعكس</button></div><div class="pn on" id="p_motiv_sum" data-tip="مئة متغيّر؟ لا شكراً! مصفوفة واحدة وحلقة تكفيان."><p class="mu">مصفوفة واحدة وحلقة واحدة بدل عشرة متغيّرات منفصلة.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  int a[10] = {1, 12, 5, 4, 8, 9, 7, 32, 65, 91};
+  int sum = 0;
+  for (int i = 0; i &lt; 10; i++)
+    sum += a[i];
+  cout &lt;&lt; "sum = " &lt;&lt; sum;
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>sum = 234</pre></div></div><div class="pn" id="p_motiv_rev" data-tip="الدليل يمكن أن ينزل أيضاً: i-- يعيدنا من النهاية إلى البداية."><p class="mu">نقرأ 5 أعداد ثم نطبعها من آخر خانة إلى أولها: لا نحتاج إلا لتغيير اتجاه الدليل.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  int a[5];
+  cout &lt;&lt; "enter 5 numbers: ";
+  for (int i = 0; i &lt; 5; i++)
+    cin &gt;&gt; a[i];
+  cout &lt;&lt; "reverse: ";
+  for (int i = 4; i &gt;= 0; i--)
+    cout &lt;&lt; a[i] &lt;&lt; " ";
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>enter 5 numbers: <span class="in">4 9 2 7 5</span>
+reverse: 5 7 2 9 4</pre></div></div></div><p class="r mu">خريطة العرض: <b>المصفوفات</b> (التصريح، الثوابت، الحروف، الفرز، الثنائية، وتمارين محلولة) ثم <b>السجلات</b> (التعريف، الحقول، التمرير للدوال، المركّبة، مصفوفة السجلات، العمليات) ثم المقارنة بينهما.</p></section>
+<section class="s" id="s3"><h2 class="r"><small>02 / المحور الأول: Arrays</small>المصفوفة: خانات متتالية في الذاكرة</h2><p class="r">المصفوفة مجموعة من خانات الذاكرة المتتالية لها <b>الاسم والنمط نفسه</b>. نصل إلى خانة بعينها بكتابة اسم المصفوفة ثم رقم موضع الخانة (<b>الدليل Subscript</b>) بين قوسين مربّعين. العنصر الأول دائماً رقمه <code>0</code>، والعنصر ذو الترتيب I هو <code>A[I-1]</code>. اضغط على أي خانة:</p><div class="row r" id="mem"></div><div class="out r" id="memo">int A[6] = {5, 13, -15, 78, 40, 9};</div><p class="r">الدليل عدد صحيح أو تعبير قيمته صحيحة، وتُحسب قيمة التعبير <b>أولاً</b>. فإذا كان <code>b = 3</code> و<code>c = 2</code> فالعنصر <code>A[b+c]</code> هو <code>A[5]</code>. غيّر القيمتين:</p><div class="wd r"><b class="ttl">🧪 جرّب: دليل على شكل تعبير</b><div class="ctl" id="subc"></div><div class="out" id="subo"></div></div><div class="ex r"><div class="hd">▶ أمثلة محلولة (اختر مثالاً)</div><div class="tabs"><button class="tb on" data-t="p_arr_print">طباعة عناصر مصفوفة</button><button class="tb" data-t="p_arr_subs">الدليل تعبير حسابي</button></div><div class="pn on" id="p_arr_print"><p class="mu">المثال الأول في المرجع: نعطي المصفوفة قيمها عند التصريح ثم نطبع كل عنصر مع دليله.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  int a[5] = {10, 2, 12, 30, 67};
+  for (int i = 0; i &lt; 5; i++)
+    cout &lt;&lt; "a[" &lt;&lt; i &lt;&lt; "] = " &lt;&lt; a[i] &lt;&lt; "\n";
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>a[0] = 10
+a[1] = 2
+a[2] = 12
+a[3] = 30
+a[4] = 67</pre></div></div><div class="pn" id="p_arr_subs" data-tip="الدليل يُحسب أولاً، فـ A[b+c] تعني A[5]."><p class="mu">يُحسب التعبير داخل القوسين أولاً ثم نصل للخانة الناتجة. وقد يكون الدليل نفسه عنصراً من مصفوفة.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  int A[6] = {5, 13, -15, 78, 40, 9};
+  int b = 3, c = 2;
+  cout &lt;&lt; A[0]        &lt;&lt; "\n";   // أول عنصر
+  cout &lt;&lt; A[b + c]    &lt;&lt; "\n";   // A[5]
+  cout &lt;&lt; A[b - c]    &lt;&lt; "\n";   // A[1]
+  cout &lt;&lt; A[A[0] - 4] &lt;&lt; "\n";   // A[5-4] = A[1]
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>5
+9
+13
+13</pre></div></div></div><p class="r mu">الأسطر الصفراء في المخرجات تمثل ما يكتبه المستخدم بلوحة المفاتيح، والأخضر ما يطبعه البرنامج. جميع المخرجات في هذا العرض ناتجة عن تشغيل فعلي للشيفرة.</p></section>
+<section class="s" id="s4"><h2 class="r"><small>03 / التصريح والقيم الابتدائية</small>التصريح عن المصفوفة وتهيئتها</h2><div class="g r"><div class="card "><h3>صيغة التصريح</h3><p class=""><code>نمط اسم[عدد_العناصر];</code> مثل <code>int A[5];</code>. يحجز المترجم المساحة اللازمة. ويمكن التصريح عن عدة مصفوفات في تصريح واحد: <code>int x[10], y[5];</code>. ومصفوفة بهذه الصيغة ذات بعد واحد.</p></div><div class="card "><h3>الأنماط الأخرى</h3><p class="">أي نمط ممكن: <code>float x[100];</code> أو <code>char y[100];</code>. الحجم يجب أن يكون ثابتاً معروفاً عند الترجمة.</p></div></div><div class="g r"><pre class="code ">int A[10] = {0};            // 1) صفر لكل العناصر</pre><pre class="code ">int A[5] = {10, 2, 34, 6, 18}; // 2) قائمة قيم</pre><pre class="code ">int a[5];
+for (int i = 0; i &lt; 5; i++)
+  a[i] = 0;                  // 3) بحلقة</pre></div><div class="g r"><div class="card warn"><h3>ملاحظة 1</h3><p class=""><code>int a[5] = {1,2,34,56,24,14};</code> خطأ قواعدي: ست قيم لخمس خانات.</p></div><div class="card warn"><h3>ملاحظة 2</h3><p class=""><code>int n[5] = {1,2,9,5};</code> الخانة الخامسة تأخذ الصفر من المترجم.</p></div><div class="card warn"><h3>ملاحظة 3</h3><p class=""><code>int n[] = {1,2,3,4,5,6};</code> بلا حجم: يصبح الحجم 6 (عدد القيم).</p></div></div><div class="ex r"><div class="hd">▶ أمثلة محلولة (اختر مثالاً)</div><div class="tabs"><button class="tb on" data-t="p_decl_sizes">حجز الذاكرة</button><button class="tb" data-t="p_init_all">ثلاث طرق للتهيئة</button><button class="tb er" data-t="p_err_many">خطأ: قيم أكثر من الخانات</button><button class="tb" data-t="p_init_few">قيم أقل من الخانات</button><button class="tb" data-t="p_init_nosize">حذف الحجم</button></div><div class="pn on" id="p_decl_sizes" data-tip="حجم المصفوفة = عدد العناصر × حجم النمط. الـ int هنا 4 بايت."><p class="mu">التصريح يخبر المترجم بالنمط والعدد، فيحجز عدد الخانات × حجم النمط. يمكن التصريح عن عدة مصفوفات في سطر واحد.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  int x[10], y[5];     // تصريح واحد لمصفوفتين
+  float f[100];
+  char s[100];
+  cout &lt;&lt; "x: " &lt;&lt; sizeof(x) &lt;&lt; " bytes\n";
+  cout &lt;&lt; "y: " &lt;&lt; sizeof(y) &lt;&lt; " bytes\n";
+  cout &lt;&lt; "f: " &lt;&lt; sizeof(f) &lt;&lt; " bytes\n";
+  cout &lt;&lt; "s: " &lt;&lt; sizeof(s) &lt;&lt; " bytes\n";
+  cout &lt;&lt; "x has " &lt;&lt; sizeof(x) / sizeof(x[0]) &lt;&lt; " elements\n";
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>x: 40 bytes
+y: 20 bytes
+f: 400 bytes
+s: 100 bytes
+x has 10 elements</pre></div></div><div class="pn" id="p_init_all"><p class="mu">أصفار للكل، أو قائمة قيم عند التصريح، أو إسناد بحلقة بعد التصريح.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  int z[6] = {0};                  // 1) كل العناصر أصفار
+  int a[5] = {10, 2, 34, 6, 18};   // 2) قائمة قيم
+  int sq[5];                       // 3) بحلقة
+  for (int i = 0; i &lt; 5; i++)
+    sq[i] = i * i;
+
+  cout &lt;&lt; "z : ";
+  for (int i = 0; i &lt; 6; i++) cout &lt;&lt; z[i] &lt;&lt; " ";
+  cout &lt;&lt; "\na : ";
+  for (int i = 0; i &lt; 5; i++) cout &lt;&lt; a[i] &lt;&lt; " ";
+  cout &lt;&lt; "\nsq: ";
+  for (int i = 0; i &lt; 5; i++) cout &lt;&lt; sq[i] &lt;&lt; " ";
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>z : 0 0 0 0 0 0 
+a : 10 2 34 6 18 
+sq: 0 1 4 9 16</pre></div></div><div class="pn" id="p_err_many" data-tip="المترجم يرفض القيم الزائدة وقت التصريح. أما تجاوز الحدود وقت التنفيذ فلا ينبّهك!"><p class="mu">ست قيم لمصفوفة من خمس خانات خطأ قواعدي يكتشفه المترجم.</p><pre class="code">int main() {
+  int a[5] = {1, 2, 34, 56, 24, 14};   // 6 قيم لـ 5 خانات
+  return 0;
+}
+</pre><div class="o er"><b>✖ خطأ المترجم Compile error</b><pre>line 2: error: too many initializers for 'int [5]'</pre></div></div><div class="pn" id="p_init_few"><p class="mu">الخانات التي لم نعطها قيمة تأخذ الصفر تلقائياً.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  int n[5] = {1, 2, 9, 5};   // الخامسة بلا قيمة
+  for (int i = 0; i &lt; 5; i++)
+    cout &lt;&lt; "n[" &lt;&lt; i &lt;&lt; "] = " &lt;&lt; n[i] &lt;&lt; "\n";
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>n[0] = 1
+n[1] = 2
+n[2] = 9
+n[3] = 5
+n[4] = 0</pre></div></div><div class="pn" id="p_init_nosize"><p class="mu">إذا حذفنا الحجم يحسبه المترجم من عدد القيم. ونستخرج العدد بقسمة الحجم الكلي على حجم عنصر واحد.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  int n[] = {1, 2, 3, 4, 5, 6};
+  int count = sizeof(n) / sizeof(n[0]);
+  cout &lt;&lt; "count = " &lt;&lt; count &lt;&lt; "\n";
+  for (int i = 0; i &lt; count; i++)
+    cout &lt;&lt; n[i] &lt;&lt; " ";
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>count = 6
+1 2 3 4 5 6</pre></div></div></div></section>
+<section class="s" id="s5"><h2 class="r"><small>04 / الثوابت</small>المصفوفات والثوابت const</h2><p class="r">المتغير الثابت يُصرَّح عنه بالكلمة <code>const</code>: <code>const int size = 10;</code>. يجب أن نعطيه <b>قيمة ابتدائية عند التصريح</b> ولا يمكن تغييرها بعد ذلك، ويسمى أيضاً constant. وإسناد قيمة لثابت بتعليمة تنفيذية خطأ شائع.</p><div class="g r"><div class="card "><h3>أين نستخدمه؟</h3><p class="">في أي مكان يصح فيه تعبير ثابت، ومنه <b>تحديد حجم المصفوفة</b>: <code>const int size = 10; int s[size];</code></p></div><div class="card "><h3>لماذا؟</h3><p class="">يجعل البرنامج قابلاً للتعديل. فحلقة تعبّئ 10 عناصر تصير 1000 بتغيير قيمة واحدة، بدل تعديلات في أماكن كثيرة.</p></div></div><div class="ex r"><div class="hd">▶ أمثلة محلولة (اختر مثالاً)</div><div class="tabs"><button class="tb on" data-t="p_const_ok">تصريح ثابت صحيح</button><button class="tb er" data-t="p_const_err">أخطاء شائعة مع const</button><button class="tb" data-t="p_fill">تعبئة مصفوفة</button><button class="tb" data-t="p_size_change">لماذا نستخدم ثابتاً للحجم؟</button></div><div class="pn on" id="p_const_ok"><p class="mu">الثابت يأخذ قيمته عند التصريح ثم لا يتغيّر.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  const int n = 9;
+  cout &lt;&lt; "the value of constant is : " &lt;&lt; n;
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>the value of constant is : 9</pre></div></div><div class="pn" id="p_const_err" data-tip="الثابت تعطيه قيمته مرة واحدة عند التصريح، ولا تغيّره بعدها."><p class="mu">إسناد قيمة لثابت، أو التصريح عنه بلا قيمة ابتدائية: كلاهما خطأ.</p><pre class="code">int main() {
+  const int n = 5;
+  n = 9;          // خطأ: تعديل ثابت
+  const int m;    // خطأ: ثابت بلا قيمة ابتدائية
+  return 0;
+}
+</pre><div class="o er"><b>✖ خطأ المترجم Compile error</b><pre>line 3: error: assignment of read-only variable 'n'
+line 4: error: uninitialized 'const m' [-fpermissive]</pre></div></div><div class="pn" id="p_fill"><p class="mu">نحدد الحجم بثابت ونعبّئ كل خانة بالقيمة 2 + 2×i.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  const int arrasize = 10;
+  int a[arrasize];
+  for (int i = 0; i &lt; arrasize; i++) {
+    a[i] = 2 + 2 * i;
+    cout &lt;&lt; a[i] &lt;&lt; " ";
+  }
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>2 4 6 8 10 12 14 16 18 20</pre></div></div><div class="pn" id="p_size_change" data-tip="ثابت واحد يتحكم بالحجم في التصريح وفي كل الحلقات."><p class="mu">غيّر قيمة SIZE في السطر الأول فقط ليعمل البرنامج على أي عدد من العناصر، دون البحث عن الأرقام في كل مكان.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  const int SIZE = 5;        // غيّره إلى 1000 وكل شيء يتبعه
+  int sq[SIZE];
+  long sum = 0;
+  for (int i = 0; i &lt; SIZE; i++) {
+    sq[i] = i * i;
+    sum += sq[i];
+  }
+  cout &lt;&lt; "n = " &lt;&lt; SIZE &lt;&lt; ", sum of squares = " &lt;&lt; sum;
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>n = 5, sum of squares = 30</pre></div></div></div></section>
+<section class="s" id="s6"><h2 class="r"><small>05 / مصفوفات الحروف</small>سلاسل الحروف: char مع الحرف الصفري</h2><p class="r">أي سلسلة حروف مثل <code>"first"</code> هي في الواقع <b>مصفوفة حروف</b> تنتهي بحرف خاص هو الحرف الصفري <code>'\0'</code> (null character). لذلك يجب أن يكون حجم المصفوفة كافياً للحروف <b>وللحرف الصفري</b>. اكتب كلمة بنفسك:</p><div class="wd r"><b class="ttl">🧪 جرّب: كم خانة تحتاج الكلمة؟</b><div class="ctl"><input class="inp" id="strin" value="first" maxlength="9" aria-label="كلمة"></div><div class="row" id="chr"></div><div class="out" id="strlab"></div></div><div class="g r"><pre class="code ">char str1[] = "first";
+char str1[] = {'f','i','r','s','t','\0'};</pre><pre class="code ">char str2[10];     // تتسع لـ 9 حروف + '\0'
+cin  &gt;&gt; str2;    // قراءة
+cout &lt;&lt; str2;    // طباعة</pre></div><div class="g r"><div class="card "><h3>الدليل مع الحروف</h3><p class=""><code>str1[0]</code> هو <code>'f'</code> و<code>str1[4]</code> هو <code>'t'</code>: نصل إلى كل حرف بدليله.</p></div><div class="card "><h3>cin و cout</h3><p class=""><code>cin</code> يقرأ حتى أول فراغ ولا يهتم بحجم المصفوفة، و<code>cout</code> يطبع حتى الوصول إلى <code>'\0'</code>.</p></div><div class="card warn"><h3>تحذير</h3><p class="">إدخال نص أطول من الحجم يفسد بيانات البرنامج ويسبب أخطاء تنفيذ.</p></div></div><div class="ex r"><div class="hd">▶ أمثلة محلولة (اختر مثالاً)</div><div class="tabs"><button class="tb on" data-t="p_char_book">cin يتوقف عند أول فراغ</button><button class="tb" data-t="p_char_decl">طريقتان للتصريح عن نص</button><button class="tb" data-t="p_char_len">حساب طول النص</button><button class="tb" data-t="p_char_vowels">عدّ أحرف العلّة</button><button class="tb" data-t="p_char_upper">التحويل إلى أحرف كبيرة</button></div><div class="pn on" id="p_char_book" data-tip="الفراغ يوقف cin، فيبقى «there» في الانتظار."><p class="mu">مثال المرجع: ندخل «hello there» فيُخزَّن «hello» فقط. ثم نطبع سلسلة ثانية حرفاً حرفاً حتى نصل إلى الحرف الصفري.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  char str1[10], str2[] = "first program";
+  cout &lt;&lt; "enter: ";
+  cin &gt;&gt; str1;
+  cout &lt;&lt; "str1: " &lt;&lt; str1 &lt;&lt; "\n";
+  cout &lt;&lt; "str2: " &lt;&lt; str2 &lt;&lt; "\n";
+  for (int i = 0; str2[i] != '\0'; i++)
+    cout &lt;&lt; str2[i] &lt;&lt; " ";
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>enter: <span class="in">hello there</span>
+str1: hello
+str2: first program
+f i r s t   p r o g r a m</pre></div></div><div class="pn" id="p_char_decl"><p class="mu">النص بين علامتي تنصيص أو قائمة حروف تنتهي بـ '\0': النتيجة نفسها، ستة عناصر.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  char a[] = "first";
+  char b[] = {'f', 'i', 'r', 's', 't', '\0'};
+  cout &lt;&lt; "sizeof(a) = " &lt;&lt; sizeof(a) &lt;&lt; "\n";
+  cout &lt;&lt; "sizeof(b) = " &lt;&lt; sizeof(b) &lt;&lt; "\n";
+  cout &lt;&lt; "a[0] = " &lt;&lt; a[0] &lt;&lt; ", a[4] = " &lt;&lt; a[4] &lt;&lt; "\n";
+  cout &lt;&lt; "a[5] is null? " &lt;&lt; (a[5] == '\0') &lt;&lt; "\n";
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>sizeof(a) = 6
+sizeof(b) = 6
+a[0] = f, a[4] = t
+a[5] is null? 1</pre></div></div><div class="pn" id="p_char_len"><p class="mu">نعدّ الحروف حتى نصل إلى '\0'، وهي الطريقة التي تعمل بها الدالة strlen.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  char s[50];
+  cout &lt;&lt; "word: ";
+  cin &gt;&gt; s;
+  int len = 0;
+  while (s[len] != '\0')
+    len++;
+  cout &lt;&lt; "length = " &lt;&lt; len;
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>word: <span class="in">algorithm</span>
+length = 9</pre></div></div><div class="pn" id="p_char_vowels"><p class="mu">نمرّ على الحروف ونعدّ ما كان منها a أو e أو i أو o أو u.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  char s[50];
+  cout &lt;&lt; "word: ";
+  cin &gt;&gt; s;
+  int v = 0;
+  for (int i = 0; s[i] != '\0'; i++)
+    if (s[i]=='a' || s[i]=='e' || s[i]=='i' || s[i]=='o' || s[i]=='u')
+      v++;
+  cout &lt;&lt; "vowels = " &lt;&lt; v;
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>word: <span class="in">programming</span>
+vowels = 3</pre></div></div><div class="pn" id="p_char_upper" data-tip="الحرف عدد في الذاكرة، ولذلك نقدر نجري عليه عمليات حسابية."><p class="mu">فرق الحرف الصغير عن الكبير ثابت في جدول ASCII، فنحسبه بطرح 'a' وإضافة 'A'.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  char s[50];
+  cout &lt;&lt; "word: ";
+  cin &gt;&gt; s;
+  for (int i = 0; s[i] != '\0'; i++)
+    if (s[i] &gt;= 'a' &amp;&amp; s[i] &lt;= 'z')
+      s[i] = s[i] - 'a' + 'A';
+  cout &lt;&lt; s;
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>word: <span class="in">hello</span>
+HELLO</pre></div></div></div></section>
+<section class="s" id="s7"><h2 class="r"><small>06 / فرز المصفوفات</small>الفرز الفقاعي Bubble Sort</h2><p class="r">الفرز وضع البيانات في ترتيب معيّن، وهو من أهم التطبيقات. في <b>الفرز الفقاعي</b> (أو الفرز بالغوص) نمرّ على المصفوفة مرات، وفي كل مرة نقارن كل زوجين متتاليين: إن كانا مرتبين تصاعدياً تركناهما، وإلا بدّلناهما. تغوص القيم الكبيرة إلى الأسفل وتصعد الصغيرة تدريجياً. لمصفوفة من n عنصراً نحتاج حتى <b>n-1 مروراً</b>.</p><div class="wd r"><b class="ttl">🧪 محاكاة خطوة بخطوة (الأخضر = استقر في موضعه، الذهبي = تبديل)</b><div class="row" id="bs"></div><div class="out" id="bm"></div><div class="row"><button class="btn" id="bstep">خطوة ▶</button><button class="btn" id="bplay">تشغيل</button><button class="btn" id="brst">إعادة</button><span class="tag" id="bh">hold = —</span><span class="tag" id="bst"></span></div></div><p class="r">نستخدم المتغير <code>hold</code> لحفظ إحدى القيمتين مؤقتاً: <code>hold = a[i]; a[i] = a[i+1]; a[i+1] = hold;</code>. أما <code>a[i]=a[i+1]; a[i+1]=a[i];</code> فتجعل الخانتين متساويتين وتضيع القيمة الأولى.</p><div class="ex r"><div class="hd">▶ أمثلة محلولة (اختر مثالاً)</div><div class="tabs"><button class="tb on" data-t="p_bub_book">برنامج الفرز الكامل</button><button class="tb" data-t="p_bub_pass">الحالة بعد كل مرور</button><button class="tb" data-t="p_bub_desc">الفرز التنازلي</button><button class="tb" data-t="p_bub_swap">لماذا نحتاج المتغير hold؟</button><button class="tb" data-t="p_bub_opt">تحسين: التوقف المبكر</button></div><div class="pn on" id="p_bub_book"><p class="mu">مثال المرجع: قراءة عشرة أعداد ثم فرزها تصاعدياً بمرورات متداخلة. المرور رقم pass يستقر فيه أكبر عنصر متبقٍّ.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+#include &lt;iomanip&gt;
+int main() {
+  const int size = 10;
+  int a[size], hold;
+  for (int i = 0; i &lt; size; i++) {
+    cout &lt;&lt; "a[" &lt;&lt; i &lt;&lt; "]=";
+    cin &gt;&gt; a[i];
+  }
+  for (int pass = 1; pass &lt; size; pass++)
+    for (int i = 0; i &lt; size - pass; i++)
+      if (a[i] &gt; a[i + 1]) {
+        hold = a[i];
+        a[i] = a[i + 1];
+        a[i + 1] = hold;
+      }
+  for (int i = 0; i &lt; size; i++)
+    cout &lt;&lt; setw(4) &lt;&lt; a[i];
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>a[0]=<span class="in">9</span>
+a[1]=<span class="in">4</span>
+a[2]=<span class="in">7</span>
+a[3]=<span class="in">1</span>
+a[4]=<span class="in">8</span>
+a[5]=<span class="in">3</span>
+a[6]=<span class="in">10</span>
+a[7]=<span class="in">2</span>
+a[8]=<span class="in">6</span>
+a[9]=<span class="in">5</span>
+   1   2   3   4   5   6   7   8   9  10</pre></div></div><div class="pn" id="p_bub_pass" data-tip="بعد كل مرور تستقر قيمة كبيرة في مكانها الأخير، فنقصّر المقارنات."><p class="mu">نطبع المصفوفة بعد كل مرور لنرى أكبر قيمة تطفو إلى النهاية في كل مرة.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  const int size = 6;
+  int a[size] = {34, 2, 56, 14, 1, 24}, hold;
+  for (int pass = 1; pass &lt; size; pass++) {
+    for (int i = 0; i &lt; size - pass; i++)
+      if (a[i] &gt; a[i + 1]) {
+        hold = a[i]; a[i] = a[i + 1]; a[i + 1] = hold;
+      }
+    cout &lt;&lt; "pass " &lt;&lt; pass &lt;&lt; ": ";
+    for (int k = 0; k &lt; size; k++) cout &lt;&lt; a[k] &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+  }
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>pass 1: 2 34 14 1 24 56 
+pass 2: 2 14 1 24 34 56 
+pass 3: 2 1 14 24 34 56 
+pass 4: 1 2 14 24 34 56 
+pass 5: 1 2 14 24 34 56</pre></div></div><div class="pn" id="p_bub_desc"><p class="mu">نقلب شرط المقارنة فقط (من &lt; إلى &gt;) ونحصل على ترتيب تنازلي.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  const int size = 6;
+  int a[size] = {34, 2, 56, 14, 1, 24}, hold;
+  for (int pass = 1; pass &lt; size; pass++)
+    for (int i = 0; i &lt; size - pass; i++)
+      if (a[i] &lt; a[i + 1]) {          // عكس الشرط
+        hold = a[i]; a[i] = a[i + 1]; a[i + 1] = hold;
+      }
+  for (int i = 0; i &lt; size; i++) cout &lt;&lt; a[i] &lt;&lt; " ";
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>56 34 24 14 2 1</pre></div></div><div class="pn" id="p_bub_swap" data-tip="بدون hold تضيع القيمة 10 إلى الأبد!"><p class="mu">التبديل بسطرين فقط يُضيع القيمة الأولى: تصبح الخانتان متساويتين.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  int a[2] = {10, 8};
+  a[0] = a[1];
+  a[1] = a[0];                    // a[0] تغيّرت، فضاعت القيمة 10
+  cout &lt;&lt; "wrong:   " &lt;&lt; a[0] &lt;&lt; " " &lt;&lt; a[1] &lt;&lt; "\n";
+
+  int b[2] = {10, 8}, hold;
+  hold = b[0];                    // نحفظ القيمة مؤقتاً
+  b[0] = b[1];
+  b[1] = hold;
+  cout &lt;&lt; "correct: " &lt;&lt; b[0] &lt;&lt; " " &lt;&lt; b[1] &lt;&lt; "\n";
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>wrong:   8 8
+correct: 8 10</pre></div></div><div class="pn" id="p_bub_opt"><p class="mu">إذا مرّ مرور كامل دون أي تبديل فالمصفوفة مرتبة ويمكن التوقف. المرجع ينبّه إلى بطء الفرز الفقاعي، وهذا تحسين بسيط له.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  const int size = 5;
+  int a[size] = {1, 2, 3, 5, 4}, hold, pass = 0;
+  bool swapped;
+  do {
+    swapped = false;
+    pass++;
+    for (int i = 0; i &lt; size - pass; i++)
+      if (a[i] &gt; a[i + 1]) {
+        hold = a[i]; a[i] = a[i + 1]; a[i + 1] = hold;
+        swapped = true;
+      }
+  } while (swapped);
+  cout &lt;&lt; "sorted after " &lt;&lt; pass &lt;&lt; " passes: ";
+  for (int i = 0; i &lt; size; i++) cout &lt;&lt; a[i] &lt;&lt; " ";
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>sorted after 2 passes: 1 2 3 4 5</pre></div></div></div><p class="r mu">ملاحظة المرجع: يتميز الفرز الفقاعي بسهولة البرمجة لكنه بطيء، خصوصاً مع المصفوفات الكبيرة.</p></section>
+<section class="s" id="s8"><h2 class="r"><small>07 / المصفوفات المتعددة الأبعاد</small>المصفوفات الثنائية: صفوف وأعمدة</h2><p class="r">تأخذ المصفوفات في C++ بعدين أو أكثر. الأشيع هي الثنائية (جداول من أسطر وأعمدة)، ونحدد العنصر بدليلين: <b>رقم السطر ثم رقم العمود</b>. فمصفوفة 3×4 عناصرها <code>a[i][j]</code>، والعنصر الأول هو <code>a[0][0]</code>. اضغط على خانة وشاهد موضعها في الذاكرة:</p><div class="wd r"><b class="ttl">🧪 مصفوفة int a[3][4] وتخزينها صفاً بعد صف</b><div id="mx"></div><div class="ptr">الذاكرة (الأرقام = الموضع الخطّي)</div><div class="row" id="mxm" style="gap:3px"></div><div class="out" id="mxo"></div><div class="row"><button class="btn" id="mxt">اعرض المنقول</button></div></div><div class="g r"><pre class="code ">int a[2][2] = {{2, 4}, {5, 9}};
+// a[0][0]=2  a[0][1]=4
+// a[1][0]=5  a[1][1]=9</pre><pre class="code ">int a[2][2] = {{3}, {4, 6}};
+// ما نقص من قيم الصف يصير صفراً
+// a[0][1] = 0</pre></div><div class="ex r"><div class="hd">▶ أمثلة محلولة (اختر مثالاً)</div><div class="tabs"><button class="tb on" data-t="p_m_init">التصريح والقيم الابتدائية</button><button class="tb" data-t="p_m_read">قراءة مصفوفة 3×2 وطباعتها</button><button class="tb" data-t="p_m_math">الطباعة بالشكل الرياضي</button><button class="tb" data-t="p_m_rowcol">مجموع كل صف وكل عمود</button></div><div class="pn on" id="p_m_init"><p class="mu">قيم كل صف بين قوسين معقوفين. وإذا نقصت قيم صف أخذت بقية خاناته الصفر.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  int a[2][2] = {{2, 4}, {5, 9}};
+  int b[2][2] = {{3}, {4, 6}};      // b[0][1] = 0
+  cout &lt;&lt; "a:\n";
+  for (int i = 0; i &lt; 2; i++) {
+    for (int j = 0; j &lt; 2; j++) cout &lt;&lt; a[i][j] &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+  }
+  cout &lt;&lt; "b:\n";
+  for (int i = 0; i &lt; 2; i++) {
+    for (int j = 0; j &lt; 2; j++) cout &lt;&lt; b[i][j] &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+  }
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>a:
+2 4 
+5 9 
+b:
+3 0 
+4 6</pre></div></div><div class="pn" id="p_m_read"><p class="mu">حلقتان متداخلتان: الخارجية للصفوف i والداخلية للأعمدة j.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+#include &lt;iomanip&gt;
+int main() {
+  const int size1 = 3, size2 = 2;
+  int a[size1][size2];
+  cout &lt;&lt; "enter 6 values: ";
+  for (int i = 0; i &lt; size1; i++)
+    for (int j = 0; j &lt; size2; j++)
+      cin &gt;&gt; a[i][j];
+  for (int i = 0; i &lt; size1; i++) {
+    for (int j = 0; j &lt; size2; j++)
+      cout &lt;&lt; setw(4) &lt;&lt; a[i][j];
+    cout &lt;&lt; "\n";
+  }
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>enter 6 values: <span class="in">1 2 3 4 5 6</span>
+   1   2
+   3   4
+   5   6</pre></div></div><div class="pn" id="p_m_math"><p class="mu">ننتقل إلى سطر جديد بعد انتهاء كل صف فقط. هذا هو مثال المرجع (9 5 1 / 3 7 4 / 2 6 8).</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+#include &lt;iomanip&gt;
+int main() {
+  const int n = 3;
+  int a[n][n];
+  cout &lt;&lt; "enter 9 values: ";
+  for (int i = 0; i &lt; n; i++)
+    for (int j = 0; j &lt; n; j++)
+      cin &gt;&gt; a[i][j];
+  for (int i = 0; i &lt; n; i++) {
+    for (int j = 0; j &lt; n; j++)
+      cout &lt;&lt; setw(3) &lt;&lt; a[i][j];
+    cout &lt;&lt; "\n";                  // بعد كل صف
+  }
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>enter 9 values: <span class="in">9 5 1 3 7 4 2 6 8</span>
+  9  5  1
+  3  7  4
+  2  6  8</pre></div></div><div class="pn" id="p_m_rowcol"><p class="mu">نبدّل ترتيب الحلقتين: في مجموع الصفوف يثبت i ويتغيّر j، وفي الأعمدة العكس.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  int a[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+  for (int i = 0; i &lt; 3; i++) {
+    int rs = 0;
+    for (int j = 0; j &lt; 3; j++) rs += a[i][j];
+    cout &lt;&lt; "row " &lt;&lt; i &lt;&lt; " sum = " &lt;&lt; rs &lt;&lt; "\n";
+  }
+  for (int j = 0; j &lt; 3; j++) {
+    int cs = 0;
+    for (int i = 0; i &lt; 3; i++) cs += a[i][j];
+    cout &lt;&lt; "col " &lt;&lt; j &lt;&lt; " sum = " &lt;&lt; cs &lt;&lt; "\n";
+  }
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>row 0 sum = 6
+row 1 sum = 15
+row 2 sum = 24
+col 0 sum = 12
+col 1 sum = 15
+col 2 sum = 18</pre></div></div></div></section>
+<section class="s" id="s9"><h2 class="r"><small>08 / تمارين محلولة (1): مصفوفات أحادية</small>تمارين المرجع مع الحلول</h2><p class="r">هذه تمارين المرجع بالترتيب نفسه (1 و2 و3 و8 و10)، مضاف إليها أمثلة مكمّلة (البحث والعدّ). غيّر الأرقام في ذهنك وتوقّع الناتج قبل النظر إلى المخرجات.</p><div class="ex r"><div class="hd">▶ تمارين المصفوفات الأحادية (اختر مثالاً)</div><div class="tabs"><button class="tb on" data-t="p_x_readprint">قراءة وطباعة</button><button class="tb" data-t="p_x_stats">المجموع والمتوسط والأكبر والأصغر</button><button class="tb" data-t="p_x_addmul">جمع مصفوفتين وضربهما</button><button class="tb" data-t="p_x_rev">عكس مصفوفة</button><button class="tb" data-t="p_x_search">البحث الخطّي</button><button class="tb" data-t="p_x_count">عدّ الأعداد الزوجية والفردية</button><button class="tb" data-t="p_x_pal">التمرين 10: Palindrome</button></div><div class="pn on" id="p_x_readprint"><p class="mu">التمرين 1 في المرجع: نقرأ عناصر مصفوفة ثم نطبعها.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+#include &lt;iomanip&gt;
+int main() {
+  const int size = 5;
+  int a[size];
+  cout &lt;&lt; "enter 5 numbers: ";
+  for (int i = 0; i &lt; size; i++)
+    cin &gt;&gt; a[i];
+  for (int i = 0; i &lt; size; i++)
+    cout &lt;&lt; "a[" &lt;&lt; i &lt;&lt; "]=" &lt;&lt; a[i] &lt;&lt; setw(5);
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>enter 5 numbers: <span class="in">7 3 9 1 5</span>
+a[0]=7   a[1]=3   a[2]=9   a[3]=1   a[4]=5</pre></div></div><div class="pn" id="p_x_stats" data-tip="عندما نقسم عددين صحيحين نحوّل أحدهما إلى float لنحصل على كسر."><p class="mu">التمرين 2: نفترض أن أول عنصر هو الأكبر والأصغر، ثم نحدّث القيمتين أثناء المرور.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  const int size = 5;
+  int a[size];
+  cout &lt;&lt; "enter 5 numbers: ";
+  for (int i = 0; i &lt; size; i++)
+    cin &gt;&gt; a[i];
+  int sum = 0, max = a[0], min = a[0];
+  for (int i = 0; i &lt; size; i++) {
+    sum += a[i];
+    if (a[i] &gt; max) max = a[i];
+    if (a[i] &lt; min) min = a[i];
+  }
+  cout &lt;&lt; "sum is: " &lt;&lt; sum &lt;&lt; endl;
+  cout &lt;&lt; "average is: " &lt;&lt; (float)sum / size &lt;&lt; endl;
+  cout &lt;&lt; "max is: " &lt;&lt; max &lt;&lt; endl;
+  cout &lt;&lt; "min is: " &lt;&lt; min &lt;&lt; endl;
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>enter 5 numbers: <span class="in">4 9 2 7 5</span>
+sum is: 27
+average is: 5.4
+max is: 9
+min is: 2</pre></div></div><div class="pn" id="p_x_addmul"><p class="mu">التمرين 3: نجمع العنصر المقابل في c[i]، ونجمع حواصل الضرب في متغير واحد (الجداء السلّمي).</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  const int size = 3;
+  int a[size] = {1, 2, 3}, b[size] = {4, 5, 6}, c[size];
+  int mul = 0;
+  for (int i = 0; i &lt; size; i++) {
+    c[i] = a[i] + b[i];
+    mul += a[i] * b[i];
+    cout &lt;&lt; "c[" &lt;&lt; i &lt;&lt; "]=" &lt;&lt; c[i] &lt;&lt; endl;
+  }
+  cout &lt;&lt; "mul is: " &lt;&lt; mul;
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>c[0]=5
+c[1]=7
+c[2]=9
+mul is: 32</pre></div></div><div class="pn" id="p_x_rev"><p class="mu">التمرين 8: العنصر i في b هو العنصر (n-1)-i في a.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  const int n = 5;
+  int a[n], b[n];
+  cout &lt;&lt; "enter 5 numbers: ";
+  for (int i = 0; i &lt; n; i++)
+    cin &gt;&gt; a[i];
+  for (int i = 0; i &lt; n; i++)
+    b[i] = a[(n - 1) - i];
+  for (int i = 0; i &lt; n; i++)
+    cout &lt;&lt; b[i] &lt;&lt; " ";
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>enter 5 numbers: <span class="in">1 5 9 4 7</span>
+7 4 9 5 1</pre></div></div><div class="pn" id="p_x_search"><p class="mu">نمرّ على العناصر حتى نجد القيمة المطلوبة، وعند إيجادها نوقف الحلقة بـ break.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  int a[5] = {12, 7, 33, 7, 5};
+  int x, pos = -1;
+  cout &lt;&lt; "x = ";
+  cin &gt;&gt; x;
+  for (int i = 0; i &lt; 5; i++)
+    if (a[i] == x) {
+      pos = i;
+      break;
+    }
+  if (pos == -1) cout &lt;&lt; "not found";
+  else cout &lt;&lt; "found at index " &lt;&lt; pos;
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>x = <span class="in">33</span>
+found at index 2</pre></div></div><div class="pn" id="p_x_count"><p class="mu">نستخدم باقي القسمة % للتمييز بين الزوجي والفردي.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  const int size = 6;
+  int a[size], even = 0, odd = 0;
+  cout &lt;&lt; "enter 6 numbers: ";
+  for (int i = 0; i &lt; size; i++) {
+    cin &gt;&gt; a[i];
+    if (a[i] % 2 == 0) even++;
+    else odd++;
+  }
+  cout &lt;&lt; "even = " &lt;&lt; even &lt;&lt; ", odd = " &lt;&lt; odd;
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>enter 6 numbers: <span class="in">4 7 10 3 8 6</span>
+even = 4, odd = 2</pre></div></div><div class="pn" id="p_x_pal" data-tip="تقرأ الكلمة من اليمين فتعطيك الكلمة نفسها؟ إذن هي palindrome!"><p class="mu">نقارن الحرف رقم i بنظيره من النهاية. ننتبه إلى أن طول النص يُحسب أولاً، ونكتفي بنصف الحروف.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  for (int k = 0; k &lt; 3; k++) {
+    char s[20];
+    if (k == 0) cout &lt;&lt; "3 words: ";
+    cin &gt;&gt; s;
+    int len = 0;
+    while (s[len] != '\0') len++;
+    bool ok = true;
+    for (int i = 0; i &lt; len / 2; i++)
+      if (s[i] != s[len - 1 - i])
+        ok = false;
+    cout &lt;&lt; s &lt;&lt; (ok ? " -&gt; palindrome" : " -&gt; not palindrome") &lt;&lt; "\n";
+  }
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>3 words: <span class="in">radar 12321 hello</span>
+radar -&gt; palindrome
+12321 -&gt; palindrome
+hello -&gt; not palindrome</pre></div></div></div><div class="wd r"><b class="ttl">🧪 جرّب بنفسك: هل النص palindrome؟ (يُقرأ من الطرفين بالشكل نفسه، مثل radar أو 12321)</b><div class="ctl"><input class="inp" id="pin" value="radar" maxlength="11" aria-label="نص"></div><div class="row" id="pcells"></div><div class="out" id="pout"></div></div></section>
+<section class="s" id="s10"><h2 class="r"><small>09 / تمارين محلولة (2): مصفوفات ثنائية</small>تمارين الجداول والمصفوفات المربعة</h2><p class="r">تمارين المرجع 4 إلى 9 على المصفوفات الثنائية: الطباعة الرياضية، القطران، البحث، المنقول، والتناظر. القاعدة العامة: حلقتان متداخلتان، الخارجية للصفوف <code>i</code> والداخلية للأعمدة <code>j</code>.</p><div class="g r"><div class="card "><h3>القطر الرئيسي</h3><p class="">عناصره <code>a[i][j]</code> حيث <code>i == j</code></p></div><div class="card "><h3>القطر الثانوي</h3><p class="">عناصره حيث <code>i + j == n - 1</code> و n بعد المصفوفة</p></div><div class="card "><h3>المنقول</h3><p class=""><code>b[j][i] = a[i][j]</code>: الصفوف تصبح أعمدة</p></div></div><div class="ex r"><div class="hd">▶ تمارين المصفوفات الثنائية (اختر مثالاً)</div><div class="tabs"><button class="tb on" data-t="p_y_diag">مجموع القطرين</button><button class="tb" data-t="p_y_search">البحث عن قيمة في مصفوفة</button><button class="tb" data-t="p_y_trans">منقول مصفوفة</button><button class="tb" data-t="p_y_sym">التحقق من التناظر</button><button class="tb" data-t="p_y_add">جمع مصفوفتين ثنائيتين</button></div><div class="pn on" id="p_y_diag" data-tip="القطر الرئيسي: i = j. القطر الثانوي: i + j = n - 1."><p class="mu">التمرين 5: عناصر القطر الرئيسي i = j، وعناصر القطر الثانوي i + j = n - 1.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  const int size = 4;
+  int b[size][size], sum1 = 0, sum2 = 0;
+  cout &lt;&lt; "enter 16 values: ";
+  for (int i = 0; i &lt; size; i++)
+    for (int j = 0; j &lt; size; j++) {
+      cin &gt;&gt; b[i][j];
+      if (i == j) sum1 += b[i][j];
+      if (i + j == size - 1) sum2 += b[i][j];
+    }
+  cout &lt;&lt; "sum master : " &lt;&lt; sum1 &lt;&lt; endl;
+  cout &lt;&lt; "sum secondary : " &lt;&lt; sum2 &lt;&lt; endl;
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>enter 16 values: <span class="in">1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16</span>
+sum master : 34
+sum secondary : 34</pre></div></div><div class="pn" id="p_y_search"><p class="mu">التمرين 6: نستخدم متغيراً منطقياً f يبدأ false ويصبح true عند أول عثور على القيمة.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  const int size = 3;
+  int b[size][size], x;
+  bool f = false;
+  cout &lt;&lt; "enter 9 values: ";
+  for (int i = 0; i &lt; size; i++)
+    for (int j = 0; j &lt; size; j++)
+      cin &gt;&gt; b[i][j];
+  cout &lt;&lt; "x = ";
+  cin &gt;&gt; x;
+  for (int i = 0; i &lt; size; i++)
+    for (int j = 0; j &lt; size; j++)
+      if (b[i][j] == x) {
+        f = true;
+        cout &lt;&lt; "found at [" &lt;&lt; i &lt;&lt; "][" &lt;&lt; j &lt;&lt; "]";
+      }
+  if (!f) cout &lt;&lt; "not found";
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>enter 9 values: <span class="in">1 2 3 4 5 6 7 8 9</span>
+x = <span class="in">6</span>
+found at [1][2]</pre></div></div><div class="pn" id="p_y_trans"><p class="mu">التمرين 7: الصفوف تصبح أعمدة، أي c[i][j] = b[j][i]. لاحظ أن مصفوفة 3×2 تنتج 2×3.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  const int R = 3, C = 2;
+  int a[R][C], b[C][R];
+  cout &lt;&lt; "enter 6 values: ";
+  for (int i = 0; i &lt; R; i++)
+    for (int j = 0; j &lt; C; j++)
+      cin &gt;&gt; a[i][j];
+  for (int i = 0; i &lt; R; i++)
+    for (int j = 0; j &lt; C; j++)
+      b[j][i] = a[i][j];
+  for (int i = 0; i &lt; C; i++) {
+    for (int j = 0; j &lt; R; j++)
+      cout &lt;&lt; b[i][j] &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+  }
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>enter 6 values: <span class="in">1 2 3 4 5 6</span>
+1 3 5 
+2 4 6</pre></div></div><div class="pn" id="p_y_sym"><p class="mu">التمرين 9: المصفوفة المربعة متناظرة إذا كان a[i][j] == a[j][i] لكل العناصر.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  const int n = 3;
+  for (int t = 1; t &lt;= 2; t++) {
+    int a[n][n];
+    bool f = true;
+    cout &lt;&lt; "matrix " &lt;&lt; t &lt;&lt; ": ";
+    for (int i = 0; i &lt; n; i++)
+      for (int j = 0; j &lt; n; j++)
+        cin &gt;&gt; a[i][j];
+    for (int i = 0; i &lt; n; i++)
+      for (int j = 0; j &lt; n; j++)
+        if (a[i][j] != a[j][i])
+          f = false;
+    cout &lt;&lt; (f ? "symmetric" : "not symmetric") &lt;&lt; "\n";
+  }
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>matrix 1: <span class="in">1 2 3 2 5 6 3 6 9</span>
+symmetric
+matrix 2: <span class="in">1 2 3 4 5 6 7 8 9</span>
+not symmetric</pre></div></div><div class="pn" id="p_y_add"><p class="mu">نجمع العناصر المتناظرة: c[i][j] = a[i][j] + b[i][j] (يشترط تساوي البعدين).</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+  int a[2][2] = {{1, 2}, {3, 4}};
+  int b[2][2] = {{5, 6}, {7, 8}};
+  int c[2][2];
+  for (int i = 0; i &lt; 2; i++) {
+    for (int j = 0; j &lt; 2; j++) {
+      c[i][j] = a[i][j] + b[i][j];
+      cout &lt;&lt; c[i][j] &lt;&lt; "\t";
+    }
+    cout &lt;&lt; "\n";
+  }
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>6	8	
+10	12</pre></div></div></div></section>
+<section class="s" id="s11"><h2 class="r"><small>10 / المحور الثاني: Records</small>السجلات: حين تعجز المصفوفات</h2><p class="r">بيانات الطالب أنواعها مختلفة، والمصفوفة لا تقبل إلا نوعاً واحداً. فنبني نمطاً جديداً من أنماط أخرى بالكلمة <code>struct</code> يسمّى <b>السجل</b> (record). وهو في C++ أصل الصفوف classes التي تأتي لاحقاً.</p><div class="row r"><span class="tag">char name[20]</span><span class="tag">int a, b, c</span><span class="tag">float m</span></div><div class="g r"><pre class="code ">struct Time {
+  int h;   // 0-23
+  int m;   // 0-59
+  int s;   // 0-59
+};   // end struct Time</pre><pre class="code ">Time tj;          // متغير من النمط Time
+Time tarray[10];  // مصفوفة من 10 سجلات</pre></div><div class="g r"><div class="card "><h3>قواعد التعريف</h3><ul><li>يبدأ بالكلمة المحجوزة <code>struct</code> ثم اسم السجل.</li><li>الحقول بين القوسين المعقوفين، بأسماء مختلفة وأنواع قد تختلف.</li><li>ينتهي بفاصلة منقوطة <code>;</code>.</li><li>لا يحتوي حقلاً من نمطه نفسه.</li></ul></div><div class="card "><h3>التعريف لا يحجز ذاكرة</h3><p class="">هو وصف لنمط جديد فقط. الحجز يحدث عند التصريح عن متغيرات من هذا النمط. واسم السجل اختياري: فبدونه لا نصرّح عن متغيراته إلا ضمن التعريف نفسه: <code>struct { int h,m,s; } x, y, z;</code></p></div></div><div class="ex r"><div class="hd">▶ أمثلة محلولة (اختر مثالاً)</div><div class="tabs"><button class="tb on" data-t="p_s_def">تعريف سجل والتصريح عنه</button><button class="tb" data-t="p_s_anon">سجل بلا اسم</button><button class="tb" data-t="p_s_book">سجل كتاب: أنواع مختلفة</button><button class="tb" data-t="p_s_point">نقطة في المستوي</button></div><div class="pn on" id="p_s_def" data-tip="السجل يجمع أنواعاً مختلفة: حجم stud هو حاصل جمع حقوله."><p class="mu">التعريف يصف النمط فقط ولا يحجز ذاكرة. الحجز يتم عند التصريح عن متغير أو مصفوفة سجلات.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+struct Time { int h, m, s; };
+struct stud { char name[20]; int a, b, c; float m; };
+
+int main() {
+  Time t;              // متغير سجل
+  Time tarray[10];     // مصفوفة من 10 سجلات
+  cout &lt;&lt; "sizeof(Time)   = " &lt;&lt; sizeof(Time)   &lt;&lt; "\n";
+  cout &lt;&lt; "sizeof(tarray) = " &lt;&lt; sizeof(tarray) &lt;&lt; "\n";
+  cout &lt;&lt; "sizeof(stud)   = " &lt;&lt; sizeof(stud)   &lt;&lt; "\n";
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>sizeof(Time)   = 12
+sizeof(tarray) = 120
+sizeof(stud)   = 36</pre></div></div><div class="pn" id="p_s_anon"><p class="mu">يمكن حذف اسم السجل، لكن عندها لا نصرّح عن متغيراته إلا ضمن التعريف نفسه.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+struct { int h, m, s; } x, y, z;
+
+int main() {
+  x.h = 1; x.m = 2; x.s = 3;
+  y = x;                      // إسناد سجل لسجل
+  z.h = 9; z.m = 8; z.s = 7;
+  cout &lt;&lt; y.h &lt;&lt; ":" &lt;&lt; y.m &lt;&lt; ":" &lt;&lt; y.s &lt;&lt; "\n";
+  cout &lt;&lt; z.h &lt;&lt; ":" &lt;&lt; z.m &lt;&lt; ":" &lt;&lt; z.s &lt;&lt; "\n";
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>1:2:3
+9:8:7</pre></div></div><div class="pn" id="p_s_book"><p class="mu">هذا ما لا تستطيعه المصفوفة: نص وعدد صحيح وعدد حقيقي في كيان واحد. نص الحقل يُنسخ بـ strcpy لأن المصفوفة لا تُسنَد بـ =.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+#include &lt;cstring&gt;
+struct Book {
+  char  title[30];
+  int   year;
+  float price;
+};
+
+int main() {
+  Book b;
+  strcpy(b.title, "C++ Primer");
+  b.year = 2012;
+  b.price = 49.5;
+  cout &lt;&lt; b.title &lt;&lt; " | " &lt;&lt; b.year &lt;&lt; " | " &lt;&lt; b.price;
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>C++ Primer | 2012 | 49.5</pre></div></div><div class="pn" id="p_s_point"><p class="mu">سجل من حقلين حقيقيين، ونحسب المسافة بين نقطتين بقانون فيثاغورس.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+#include &lt;cmath&gt;
+struct Point { double x, y; };
+
+int main() {
+  Point p = {1, 2}, q = {4, 6};
+  double dx = q.x - p.x, dy = q.y - p.y;
+  cout &lt;&lt; "distance = " &lt;&lt; sqrt(dx * dx + dy * dy);
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>distance = 5</pre></div></div></div></section>
+<section class="s" id="s12"><h2 class="r"><small>11 / الوصول إلى الحقول</small>النقطة <code>.</code> والمؤشر <code>-&gt;</code></h2><p class="r">نصل إلى حقل في سجل <b>بالنقطة</b>: <code>tj.h</code>. وإذا كان لدينا مؤشر إلى السجل نستخدم <b>السهم</b> <code>-&gt;</code>: بعد <code>Time *tp = &amp;tj;</code> نكتب <code>tp-&gt;h</code>. والسهم يكافئ <code>(*tp).h</code> وأولويته أعلى من أولوية <code>*</code>. ولاحظ أن حقول السجل تُخزَّن متتابعة.</p><div class="row r" style="align-items:flex-end"><div class="card" style="direction:ltr"><div class="mu" style="font:12px var(--mono)">Time t1 &nbsp;(sizeof = 12 bytes)</div><div class="row" id="st"></div></div><div class="ptr">Time *t2 = &amp;t1<br>↑ يشير إلى t1</div></div><div class="row r" id="sb"></div><div class="out r" id="so">t1.h = 10; t1.m = 37; t1.s = 49;</div><div class="ex r"><div class="hd">▶ أمثلة محلولة (اختر مثالاً)</div><div class="tabs"><button class="tb on" data-t="p_s_time">بناء النمط Time</button><button class="tb" data-t="p_s_ptr">المتغير والمؤشر معاً</button><button class="tb" data-t="p_s_arrow">السهم يكافئ (*p).</button><button class="tb" data-t="p_s_input">قراءة سجل من لوحة المفاتيح</button></div><div class="pn on" id="p_s_time"><p class="mu">نصرّح عن متغير t من النمط Time ونصل إلى حقوله بالنقطة.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+struct Time { int h, m, s; };
+
+int main() {
+  Time t;
+  t.h = 10;
+  t.m = 37;
+  t.s = 49;
+  cout &lt;&lt; t.h &lt;&lt; ":" &lt;&lt; t.m &lt;&lt; ":" &lt;&lt; t.s &lt;&lt; "pm";
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>10:37:49pm</pre></div></div><div class="pn" id="p_s_ptr" data-tip="النقطة للمتغير، والسهم للمؤشر."><p class="mu">t1 متغير عادي و t2 مؤشر يحمل عنوانه. الطباعة بالنقطة من الأول وبالسهم من الثاني تعطي النتيجة نفسها.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+struct Time { int h, m, s; };
+
+int main() {
+  Time t1, *t2;
+  t1.h = 10; t1.m = 37; t1.s = 49;
+  cout &lt;&lt; t1.h &lt;&lt; ":" &lt;&lt; t1.m &lt;&lt; ":" &lt;&lt; t1.s &lt;&lt; "pm\n";
+  t2 = &amp;t1;
+  cout &lt;&lt; t2-&gt;h &lt;&lt; ":" &lt;&lt; t2-&gt;m &lt;&lt; ":" &lt;&lt; t2-&gt;s &lt;&lt; "pm\n";
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>10:37:49pm
+10:37:49pm</pre></div></div><div class="pn" id="p_s_arrow"><p class="mu">p-&gt;h هي اختصار لـ (*p).h، والتعديل عبر المؤشر يغيّر السجل الأصلي.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+struct Time { int h, m, s; };
+
+int main() {
+  Time t1 = {10, 37, 49};
+  Time *p = &amp;t1;
+  cout &lt;&lt; (*p).h &lt;&lt; " " &lt;&lt; p-&gt;h &lt;&lt; "\n";   // نفس الشيء
+  p-&gt;h = 11;                               // تعديل عبر المؤشر
+  cout &lt;&lt; t1.h &lt;&lt; "\n";                    // الأصل تغيّر
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>10 10
+11</pre></div></div><div class="pn" id="p_s_input"><p class="mu">نقرأ كل حقل بـ cin ونطبع الوقت بخانتين لكل حقل باستخدام setw وsetfill.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+#include &lt;iomanip&gt;
+struct Time { int h, m, s; };
+
+int main() {
+  Time t;
+  cout &lt;&lt; "h m s: ";
+  cin &gt;&gt; t.h &gt;&gt; t.m &gt;&gt; t.s;
+  cout &lt;&lt; setfill('0')
+       &lt;&lt; setw(2) &lt;&lt; t.h &lt;&lt; ":"
+       &lt;&lt; setw(2) &lt;&lt; t.m &lt;&lt; ":"
+       &lt;&lt; setw(2) &lt;&lt; t.s;
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>h m s: <span class="in">8 5 30</span>
+08:05:30</pre></div></div></div></section>
+<section class="s" id="s13"><h2 class="r"><small>12 / تمرير السجلات إلى الدوال</small>بالقيمة أم بالمرجع؟</h2><p class="r">هناك طريقتان لتمرير السجل إلى دالة: <b>بالقيمة</b> وهي الافتراضية (يُنسخ السجل كاملاً)، أو <b>بالعنوان</b> بالعملية <code>&amp;</code> (أو بمؤشر). تمرير السجلات الكبيرة بالمرجع أكفأ بكثير لأنه لا ينسخ شيئاً، ونضيف <code>const</code> إذا كانت الدالة للقراءة فقط. جرّب الفرق:</p><div class="wd r"><b class="ttl">🧪 ما الذي يحدث للأصل؟</b><div id="pw"></div><div class="out" id="pwm" style="direction:rtl;text-align:center;color:var(--amb)">اختر طريقة التمرير</div><div class="row"><button class="btn" id="pwv">resetVal(Time t) &nbsp;بالقيمة</button><button class="btn" id="pwr">resetRef(Time &amp;t) &nbsp;بالمرجع</button></div></div><div class="g r"><div class="card "><h3>المصفوفات</h3><p class="">تُمرَّر <b>بالعنوان تلقائياً</b> مثل أي مصفوفة، فلا تحتاج <code>&amp;</code>.</p></div><div class="card warn"><h3>تنبيه المرجع</h3><p class="">من الخطأ الافتراض أن السجلات تشبه المصفوفات وتُمرَّر بالعنوان تلقائياً. ولتمرير مصفوفة بالقيمة نضعها حقلاً داخل سجل.</p></div></div><div class="ex r"><div class="hd">▶ أمثلة محلولة (اختر مثالاً)</div><div class="tabs"><button class="tb on" data-t="p_p_val">بالقيمة: تُنسخ النسخة فقط</button><button class="tb" data-t="p_p_ref">مثال المرجع: Inputtime</button><button class="tb" data-t="p_p_array">المصفوفة بالعنوان، والسجل بالقيمة</button><button class="tb" data-t="p_p_datemax">أحدث تاريخين (مثال المرجع)</button><button class="tb" data-t="p_p_ptr">النسخة بالمؤشرات و new</button><button class="tb" data-t="p_p_print2">طباعة الوقت بصيغتين</button></div><div class="pn on" id="p_p_val" data-tip="بالقيمة = نسخة. بالمرجع &amp; = الأصل نفسه."><p class="mu">التمرير الافتراضي ينسخ السجل كاملاً، فالتعديل داخل الدالة لا يصل للأصل.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+struct Time { int h, m, s; };
+
+void resetVal(Time t)  { t.h = 0; t.m = 0; t.s = 0; }   // نسخة
+void resetRef(Time &amp;t) { t.h = 0; t.m = 0; t.s = 0; }   // الأصل
+
+int main() {
+  Time t = {10, 37, 49};
+  resetVal(t);
+  cout &lt;&lt; "by value:     " &lt;&lt; t.h &lt;&lt; ":" &lt;&lt; t.m &lt;&lt; ":" &lt;&lt; t.s &lt;&lt; "\n";
+  resetRef(t);
+  cout &lt;&lt; "by reference: " &lt;&lt; t.h &lt;&lt; ":" &lt;&lt; t.m &lt;&lt; ":" &lt;&lt; t.s &lt;&lt; "\n";
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>by value:     10:37:49
+by reference: 0:0:0</pre></div></div><div class="pn" id="p_p_ref"><p class="mu">نمرّر السجل بالمرجع &amp; لتعديله داخل الدالة وفي الوقت نفسه لا ننسخه.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+struct Time { int h, m, s; };
+void Inputtime(Time &amp;);
+
+int main() {
+  Time t;
+  Inputtime(t);
+  cout &lt;&lt; t.h &lt;&lt; ":" &lt;&lt; t.m &lt;&lt; ":" &lt;&lt; t.s &lt;&lt; "pm\n";
+  return 0;
+}
+
+void Inputtime(Time &amp;t) {
+  t.h = 10;
+  t.m = 37;
+  t.s = 49;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>10:37:49pm</pre></div></div><div class="pn" id="p_p_array" data-tip="من الخطأ الظن أن السجل مثل المصفوفة ويمرَّر بالعنوان تلقائياً."><p class="mu">المصفوفة تُمرَّر بعنوانها تلقائياً، أما السجل فيُنسخ، ومعه ينسخ أي مصفوفة بداخله. وهذه الحيلة تمرّر المصفوفة بالقيمة.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+struct Wrap { int v[3]; };
+
+void changeArr(int a[])  { a[0] = 99; }     // بالعنوان
+void changeWrap(Wrap w)  { w.v[0] = 99; }   // نسخة كاملة
+
+int main() {
+  int arr[3] = {1, 2, 3};
+  Wrap w = {{1, 2, 3}};
+  changeArr(arr);
+  changeWrap(w);
+  cout &lt;&lt; "array:           " &lt;&lt; arr[0] &lt;&lt; "\n";
+  cout &lt;&lt; "array in struct: " &lt;&lt; w.v[0] &lt;&lt; "\n";
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>array:           99
+array in struct: 1</pre></div></div><div class="pn" id="p_p_datemax"><p class="mu">ندخل تاريخين وتعيد الدالة الأحدث بمقارنة السنة ثم الشهر ثم اليوم. وسمّيناها latest لأن max موجودة أصلاً في المكتبة القياسية.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+struct date { int day, month, year; };
+date latest(date, date);
+
+int main() {
+  date d1, d2, d3;
+  cout &lt;&lt; "d1 (day month year): ";
+  cin &gt;&gt; d1.day &gt;&gt; d1.month &gt;&gt; d1.year;
+  cout &lt;&lt; "d2 (day month year): ";
+  cin &gt;&gt; d2.day &gt;&gt; d2.month &gt;&gt; d2.year;
+  d3 = latest(d1, d2);
+  cout &lt;&lt; "max date: " &lt;&lt; d3.day &lt;&lt; "/" &lt;&lt; d3.month &lt;&lt; "/" &lt;&lt; d3.year;
+  return 0;
+}
+
+date latest(date d1, date d2) {
+  if (d1.year  &gt; d2.year)  return d1;
+  if (d1.year  &lt; d2.year)  return d2;
+  if (d1.month &gt; d2.month) return d1;
+  if (d1.month &lt; d2.month) return d2;
+  if (d1.day   &gt; d2.day)   return d1;
+  return d2;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>d1 (day month year): <span class="in">12 5 2020</span>
+d2 (day month year): <span class="in">3 9 2021</span>
+max date: 3/9/2021</pre></div></div><div class="pn" id="p_p_ptr"><p class="mu">العمل نفسه لكن السجلات تُنشأ ديناميكياً بـ new وتُمرَّر بعناوينها، فلا يُنسخ شيء. ثم نحرّر الذاكرة بـ delete.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+struct date { int day, month, year; };
+date *latest(date *, date *);
+
+int main() {
+  date *d1 = new date, *d2 = new date;
+  cout &lt;&lt; "d1 (day month year): ";
+  cin &gt;&gt; d1-&gt;day &gt;&gt; d1-&gt;month &gt;&gt; d1-&gt;year;
+  cout &lt;&lt; "d2 (day month year): ";
+  cin &gt;&gt; d2-&gt;day &gt;&gt; d2-&gt;month &gt;&gt; d2-&gt;year;
+  date *d3 = latest(d1, d2);
+  cout &lt;&lt; "max date: " &lt;&lt; d3-&gt;day &lt;&lt; "/" &lt;&lt; d3-&gt;month &lt;&lt; "/" &lt;&lt; d3-&gt;year;
+  delete d1;
+  delete d2;
+  return 0;
+}
+
+date *latest(date *d1, date *d2) {
+  if (d1-&gt;year  &gt; d2-&gt;year)  return d1;
+  if (d1-&gt;year  &lt; d2-&gt;year)  return d2;
+  if (d1-&gt;month &gt; d2-&gt;month) return d1;
+  if (d1-&gt;month &lt; d2-&gt;month) return d2;
+  if (d1-&gt;day   &gt; d2-&gt;day)   return d1;
+  return d2;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>d1 (day month year): <span class="in">25 12 2022</span>
+d2 (day month year): <span class="in">1 1 2022</span>
+max date: 25/12/2022</pre></div></div><div class="pn" id="p_p_print2" data-tip="const &amp; = بلا نسخ وبلا تعديل: مناسبة للدوال التي تقرأ فقط."><p class="mu">مثال المرجع (1-7): الدالتان تأخذان السجل بمرجع ثابت const &amp; فلا تنسخانه ولا تعدّلانه. أضفنا دالة تحقق لأن المرجع لا يتحقق من المدخلات.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+struct Time { int h, m, s; };
+
+bool valid(const Time &amp;t) {
+  return t.h &gt;= 0 &amp;&amp; t.h &lt; 24 &amp;&amp; t.m &gt;= 0 &amp;&amp; t.m &lt; 60 &amp;&amp; t.s &gt;= 0 &amp;&amp; t.s &lt; 60;
+}
+void printu(const Time &amp;t) {            // 24 ساعة
+  if (!valid(t)) { cout &lt;&lt; "invalid time"; return; }
+  cout &lt;&lt; t.h &lt;&lt; ":" &lt;&lt; t.m &lt;&lt; ":" &lt;&lt; t.s;
+}
+void prints(const Time &amp;t) {            // 12 ساعة
+  cout &lt;&lt; ((t.h == 0 || t.h == 12) ? 12 : t.h % 12) &lt;&lt; ":"
+       &lt;&lt; t.m &lt;&lt; ":" &lt;&lt; t.s &lt;&lt; (t.h &lt; 12 ? "am" : "pm");
+}
+
+int main() {
+  Time d = {18, 30, 0};
+  cout &lt;&lt; "type 1: "; printu(d);
+  cout &lt;&lt; "\ntype 2: "; prints(d);
+  d.h = 29; d.m = 73;
+  cout &lt;&lt; "\ntype 3: "; printu(d);
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>type 1: 18:30:0
+type 2: 6:30:0pm
+type 3: invalid time</pre></div></div></div></section>
+<section class="s" id="s14"><h2 class="r"><small>13 / السجلات المركّبة</small>سجل داخل سجل</h2><p class="r">قد يكون حقل في سجل من نمط سجل آخر، مثل <code>Time</code> داخل <code>date</code>. يجب تعريف السجل الداخلي <b>قبل</b> الخارجي. وللوصول إلى حقل في السجل الداخلي نستخدم نقطتين: <code>d.t.h</code>.</p><div class="row r" style="align-items:center"><div class="card" style="direction:ltr;border-color:var(--blue)"><div class="mu" style="font:12px var(--mono)">date d</div><div class="row"><span class="tag">int day</span><span class="tag">int month</span><span class="tag">int year</span><div class="card" style="border-color:var(--green)"><div class="mu" style="font:12px var(--mono)">Time t</div><div class="row"><span class="tag">int h</span><span class="tag">int m</span><span class="tag">int s</span></div></div></div></div></div><div class="g r"><pre class="code ">struct Time { int h, m, s; };
+struct date {
+  int day, month, year;
+  Time t;
+};
+date d = {23, 9, 1393, {11, 14, 59}};</pre><pre class="code ">d.t.h = 12;        // متغير
+date *p = &amp;d;
+p-&gt;t.h = 12;      // مؤشر: سهم ثم نقطة</pre></div><div class="ex r"><div class="hd">▶ أمثلة محلولة (اختر مثالاً)</div><div class="tabs"><button class="tb on" data-t="p_n_date">سجل date يحوي سجل Time</button><button class="tb" data-t="p_n_person">شخص وتاريخ ميلاده</button><button class="tb" data-t="p_n_new">مؤشر إلى سجل مركّب</button></div><div class="pn on" id="p_n_date" data-tip="النقطة الأولى تدخل date، والثانية تدخل Time."><p class="mu">نعرّف Time أولاً ثم نجعله حقلاً في date. وللوصول إلى ساعة الوقت نكتب نقطتين: d.t.h.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+struct Time { int h, m, s; };
+struct date {
+  int day, month, year;
+  Time t;                       // سجل داخل سجل
+};
+void writedate(date &amp;);
+
+int main() {
+  date d;
+  d.day = 23; d.month = 9; d.year = 1393;
+  d.t.h = 11; d.t.m = 14; d.t.s = 59;
+  writedate(d);
+  return 0;
+}
+
+void writedate(date &amp;d) {
+  cout &lt;&lt; d.day &lt;&lt; "/" &lt;&lt; d.month &lt;&lt; "/" &lt;&lt; d.year &lt;&lt; " "
+       &lt;&lt; d.t.h &lt;&lt; ":" &lt;&lt; d.t.m &lt;&lt; ":" &lt;&lt; d.t.s;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>23/9/1393 11:14:59</pre></div></div><div class="pn" id="p_n_person"><p class="mu">مثال مكمّل: سجل Person فيه نص وسجل تاريخ، ونعطيه قيماً ابتدائية متداخلة بأقواس داخل أقواس.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+struct date { int d, m, y; };
+struct Person {
+  char name[20];
+  date birth;
+};
+
+int main() {
+  Person p = {"sara", {14, 3, 2001}};
+  cout &lt;&lt; p.name &lt;&lt; " born " &lt;&lt; p.birth.d &lt;&lt; "/" &lt;&lt; p.birth.m
+       &lt;&lt; "/" &lt;&lt; p.birth.y &lt;&lt; ", age in 2026 = " &lt;&lt; 2026 - p.birth.y;
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>sara born 14/3/2001, age in 2026 = 25</pre></div></div><div class="pn" id="p_n_new"><p class="mu">ننشئ date بـ new ونصل إلى الحقول بالسهم، وللحقل المركّب نكمل بنقطة: p-&gt;t.h.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+struct Time { int h, m, s; };
+struct date { int day, month, year; Time t; };
+
+int main() {
+  date *p = new date;
+  cout &lt;&lt; "day month year: ";
+  cin &gt;&gt; p-&gt;day &gt;&gt; p-&gt;month &gt;&gt; p-&gt;year;
+  p-&gt;t.h = 9; p-&gt;t.m = 5; p-&gt;t.s = 0;
+  cout &lt;&lt; p-&gt;day &lt;&lt; "/" &lt;&lt; p-&gt;month &lt;&lt; "/" &lt;&lt; p-&gt;year &lt;&lt; " "
+       &lt;&lt; p-&gt;t.h &lt;&lt; ":" &lt;&lt; p-&gt;t.m &lt;&lt; ":" &lt;&lt; p-&gt;t.s;
+  delete p;
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>day month year: <span class="in">5 12 2024</span>
+5/12/2024 9:5:0</pre></div></div></div></section>
+<section class="s" id="s15"><h2 class="r"><small>14 / مصفوفة السجلات</small>حين تلتقي المصفوفة بالسجل</h2><p class="r">نحتاج أحياناً إلى مصفوفة من السجلات، مثل سجلات الطلاب أو الموظفين: <code>stud s[3];</code> فيصبح كل <code>s[i]</code> سجلاً كاملاً، ونصل لحقوله بـ <code>s[i].name</code>. إنها <b>قاعدة بيانات صغيرة</b>.</p><table class="rec r"><tr><th></th><th>name</th><th>a</th><th>b</th><th>c</th><th>m</th></tr><tr><td>s[0]</td><td>ali</td><td>80</td><td>90</td><td>70</td><td>80</td></tr><tr><td>s[1]</td><td>sara</td><td>90</td><td>95</td><td>100</td><td>95</td></tr><tr><td>s[2]</td><td>omar</td><td>60</td><td>70</td><td>50</td><td>60</td></tr></table><p class="r">حقل الاسم <code>char name[20]</code> مصفوفة حروف داخل سجل، والحقل <code>m</code> هو المعدّل المحسوب. وقد استخدمنا <code>3.0</code> بدل <code>3</code> في القسمة لتفادي القسمة الصحيحة التي تقتطع الكسر.</p><div class="ex r"><div class="hd">▶ أمثلة محلولة (اختر مثالاً)</div><div class="tabs"><button class="tb on" data-t="p_a_stud">سجلات طلاب مع الفرز بالمعدّل</button><button class="tb" data-t="p_a_func">نفس البرنامج بالدوال، والفرز بالاسم</button><button class="tb" data-t="p_a_top">مصفوفة سجلات بقيم ابتدائية: الأول على الدفعة</button><button class="tb" data-t="p_a_emp">الموظفون فوق متوسط الراتب</button></div><div class="pn on" id="p_a_stud" data-tip="نبدّل سجلاً كاملاً بسطر واحد: w = s[j]."><p class="mu">مثال المرجع (1-5): نقرأ ثلاثة طلاب، نحسب معدل كل طالب، ثم نفرزهم بالفرز الفقاعي. التبديل هنا لسجل كاملٍ عبر المتغير w.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+#include &lt;iomanip&gt;
+struct stud {
+  char  name[20];
+  int   a, b, c;
+  float m;
+};
+
+int main() {
+  const int d = 3;
+  stud s[d], w;
+  for (int i = 0; i &lt; d; i++) {
+    cout &lt;&lt; "name a b c: ";
+    cin &gt;&gt; s[i].name &gt;&gt; s[i].a &gt;&gt; s[i].b &gt;&gt; s[i].c;
+    s[i].m = (s[i].a + s[i].b + s[i].c) / 3.0;
+  }
+  for (int k = 0; k &lt; d; k++)
+    for (int j = 0; j &lt; d - k - 1; j++)
+      if (s[j].m &gt; s[j + 1].m) {
+        w = s[j]; s[j] = s[j + 1]; s[j + 1] = w;
+      }
+  cout &lt;&lt; "no name   a   b   c   m\n";
+  for (int e = 0; e &lt; d; e++)
+    cout &lt;&lt; e &lt;&lt; "- " &lt;&lt; setw(5) &lt;&lt; left &lt;&lt; s[e].name &lt;&lt; right
+         &lt;&lt; setw(4) &lt;&lt; s[e].a &lt;&lt; setw(4) &lt;&lt; s[e].b &lt;&lt; setw(4) &lt;&lt; s[e].c
+         &lt;&lt; setw(5) &lt;&lt; s[e].m &lt;&lt; endl;
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>name a b c: <span class="in">ali 80 90 70</span>
+name a b c: <span class="in">sara 90 95 100</span>
+name a b c: <span class="in">omar 60 70 50</span>
+no name   a   b   c   m
+0- omar   60  70  50   60
+1- ali    80  90  70   80
+2- sara   90  95 100   95</pre></div></div><div class="pn" id="p_a_func" data-tip="المصفوفة تُمرَّر بالعنوان، فالدالة تفرز الأصل مباشرة."><p class="mu">مثال المرجع (1-6): ثلاث دوال تأخذ مصفوفة السجلات وحجمها. فرزنا بالاسم باستخدام strcmp لأن مقارنة النصوص بـ &gt; تقارن عناوين لا حروفاً.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+#include &lt;cstring&gt;
+struct stud { char name[20]; int a, b, c; float m; };
+void readstud(stud[], const int);
+void sortstud(stud[], const int);
+void writestud(stud[], const int);
+
+int main() {
+  const int d = 3;
+  stud s[d];
+  readstud(s, d);
+  sortstud(s, d);
+  writestud(s, d);
+  return 0;
+}
+
+void readstud(stud s[], const int d) {
+  for (int i = 0; i &lt; d; i++) {
+    cout &lt;&lt; "name a b c: ";
+    cin &gt;&gt; s[i].name &gt;&gt; s[i].a &gt;&gt; s[i].b &gt;&gt; s[i].c;
+    s[i].m = (s[i].a + s[i].b + s[i].c) / 3.0;   // 3.0 لا 3
+  }
+}
+void sortstud(stud s[], const int d) {
+  stud w;
+  for (int i = 0; i &lt; d; i++)
+    for (int j = 0; j &lt; d - i - 1; j++)
+      if (strcmp(s[j].name, s[j + 1].name) &gt; 0) {
+        w = s[j]; s[j] = s[j + 1]; s[j + 1] = w;
+      }
+}
+void writestud(stud s[], const int d) {
+  for (int i = 0; i &lt; d; i++)
+    cout &lt;&lt; i &lt;&lt; "-" &lt;&lt; s[i].name &lt;&lt; " " &lt;&lt; s[i].a &lt;&lt; " " &lt;&lt; s[i].b
+         &lt;&lt; " " &lt;&lt; s[i].c &lt;&lt; "  m=" &lt;&lt; s[i].m &lt;&lt; "\n";
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>name a b c: <span class="in">ali 80 90 70</span>
+name a b c: <span class="in">sara 90 95 100</span>
+name a b c: <span class="in">omar 60 70 50</span>
+0-ali 80 90 70  m=80
+1-omar 60 70 50  m=60
+2-sara 90 95 100  m=95</pre></div></div><div class="pn" id="p_a_top"><p class="mu">نهيّئ المصفوفة عند التصريح بأقواس متداخلة، ثم نبحث عن أعلى معدّل.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+struct stud { char name[20]; int a, b, c; float m; };
+
+int main() {
+  stud s[3] = {
+    {"ali",  80, 90,  70, 0},
+    {"sara", 90, 95, 100, 0},
+    {"omar", 60, 70,  50, 0}
+  };
+  int best = 0;
+  for (int i = 0; i &lt; 3; i++) {
+    s[i].m = (s[i].a + s[i].b + s[i].c) / 3.0;
+    if (s[i].m &gt; s[best].m) best = i;
+  }
+  cout &lt;&lt; "best: " &lt;&lt; s[best].name &lt;&lt; " (" &lt;&lt; s[best].m &lt;&lt; ")";
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>best: sara (95)</pre></div></div><div class="pn" id="p_a_emp"><p class="mu">مثال تطبيقي: نجمع الرواتب، نحسب المتوسط، ونطبع من يتجاوزه.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+struct Employee { char name[20]; float salary; };
+
+int main() {
+  Employee e[4] = {{"ahmed", 1200}, {"sara", 1500},
+                   {"omar",   900}, {"lina", 1800}};
+  float total = 0;
+  for (int i = 0; i &lt; 4; i++)
+    total += e[i].salary;
+  float avg = total / 4;
+  cout &lt;&lt; "total = " &lt;&lt; total &lt;&lt; ", average = " &lt;&lt; avg &lt;&lt; "\n";
+  for (int i = 0; i &lt; 4; i++)
+    if (e[i].salary &gt; avg)
+      cout &lt;&lt; e[i].name &lt;&lt; " is above average\n";
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>total = 5400, average = 1350
+sara is above average
+lina is above average</pre></div></div></div></section>
+<section class="s" id="s16"><h2 class="r"><small>15 / القيم الابتدائية والعمليات والثوابت</small>ماذا نفعل بالسجل؟</h2><div class="g r"><div class="card "><h3>القيم الابتدائية</h3><p class="">قائمة بين معقوفين: <code>Time t = {20, 45, 55};</code>. إن كانت القيم أقل من الحقول أخذ الباقي <code>0</code> (أو <code>NULL</code> للمؤشر). وتعطى القيمة 0 تلقائياً للسجلات العامة (خارج الدوال).</p></div><div class="card "><h3>العمليات المسموحة</h3><ul><li>إسناد سجل إلى سجل من النمط نفسه: <code>v = d;</code></li><li>أخذ العنوان: <code>&amp;d</code></li><li>الحجم: <code>sizeof(d)</code></li></ul></div><div class="card warn"><h3>المقارنة</h3><p class="">مقارنة سجلين بـ <code>==</code> لا تعمل، فنقارن حقولهما واحداً واحداً.</p></div><div class="card "><h3>السجلات الثابتة</h3><p class=""><code>const Time noon = {12, 0, 0};</code> سجل لا يتغيّر، وأي محاولة لتعديله تولّد خطأ.</p></div></div><div class="ex r"><div class="hd">▶ أمثلة محلولة (اختر مثالاً)</div><div class="tabs"><button class="tb on" data-t="p_i_init">القيم الابتدائية للسجل</button><button class="tb" data-t="p_i_ops">العمليات المسموحة: = و &amp; و sizeof</button><button class="tb er" data-t="p_i_cmp">خطأ: المقارنة بـ ==</button><button class="tb" data-t="p_i_same">الحل: المقارنة حقلاً حقلاً</button><button class="tb er" data-t="p_i_const">السجلات الثابتة</button></div><div class="pn on" id="p_i_init"><p class="mu">قائمة القيم تُسند للحقول بالترتيب، وما نقص منها يأخذ الصفر. والمتغيرات العامة تبدأ بأصفار تلقائياً.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+struct Time { int h, m, s; };
+Time g;                       // عام: أصفار تلقائياً
+
+int main() {
+  Time a = {20, 45, 55};
+  Time b = {20, 45};          // s = 0
+  Time c = {};                // الكل أصفار
+  cout &lt;&lt; "a = " &lt;&lt; a.h &lt;&lt; ":" &lt;&lt; a.m &lt;&lt; ":" &lt;&lt; a.s &lt;&lt; "\n";
+  cout &lt;&lt; "b = " &lt;&lt; b.h &lt;&lt; ":" &lt;&lt; b.m &lt;&lt; ":" &lt;&lt; b.s &lt;&lt; "\n";
+  cout &lt;&lt; "c = " &lt;&lt; c.h &lt;&lt; ":" &lt;&lt; c.m &lt;&lt; ":" &lt;&lt; c.s &lt;&lt; "\n";
+  cout &lt;&lt; "g = " &lt;&lt; g.h &lt;&lt; ":" &lt;&lt; g.m &lt;&lt; ":" &lt;&lt; g.s &lt;&lt; "\n";
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>a = 20:45:55
+b = 20:45:0
+c = 0:0:0
+g = 0:0:0</pre></div></div><div class="pn" id="p_i_ops"><p class="mu">مثال المرجع: نسند d إلى v فيتطابقان، ونطبع حجم السجل وعنوانه (قد يختلف العنوان عندك في كل تشغيل).</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+struct Time { int h, m, s; };
+void printu(const Time &amp;t) { cout &lt;&lt; t.h &lt;&lt; ":" &lt;&lt; t.m &lt;&lt; ":" &lt;&lt; t.s; }
+
+int main() {
+  Time d = {11, 29, 56};
+  Time v;
+  v = d;                                  // إسناد سجل لسجل
+  cout &lt;&lt; "output time d:   "; printu(d);
+  cout &lt;&lt; "\noutput time v=d: "; printu(v);
+  cout &lt;&lt; "\nsize of: " &lt;&lt; sizeof(d) &lt;&lt; " address: " &lt;&lt; &amp;d &lt;&lt; endl;
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>output time d:   11:29:56
+output time v=d: 11:29:56
+size of: 12 address: 0x7ffcac5868c0</pre></div></div><div class="pn" id="p_i_cmp" data-tip="السجلات لا تُقارن بـ ==. قارن الحقول واحداً واحداً."><p class="mu">لا يمكن مقارنة سجلين مباشرة حتى لو كانا من النمط نفسه.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+struct Time { int h, m, s; };
+
+int main() {
+  Time d = {11, 29, 56}, v = d;
+  if (d == v)                  // خطأ
+    cout &lt;&lt; "equal";
+  return 0;
+}
+</pre><div class="o er"><b>✖ خطأ المترجم Compile error</b><pre>line 7: error: no match for 'operator==' (operand types are 'Time' and 'Time')</pre></div></div><div class="pn" id="p_i_same"><p class="mu">نكتب دالة تقارن الحقول كلها.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+struct Time { int h, m, s; };
+
+bool same(const Time &amp;a, const Time &amp;b) {
+  return a.h == b.h &amp;&amp; a.m == b.m &amp;&amp; a.s == b.s;
+}
+
+int main() {
+  Time d = {11, 29, 56}, v = d, w = {12, 0, 0};
+  cout &lt;&lt; "d, v : " &lt;&lt; (same(d, v) ? "equal" : "different") &lt;&lt; "\n";
+  cout &lt;&lt; "d, w : " &lt;&lt; (same(d, w) ? "equal" : "different") &lt;&lt; "\n";
+  return 0;
+}
+</pre><div class="o"><b>▶ المخرجات Output</b><pre>d, v : equal
+d, w : different</pre></div></div><div class="pn" id="p_i_const" data-tip="const Time noon: قراءة فقط. تعديل حقل واحد يكفي ليرفضه المترجم."><p class="mu">const قبل التصريح تمنع تعديل أي حقل، وأي محاولة تنتج خطأ.</p><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+struct Time { int h, m, s; };
+
+int main() {
+  const Time noon = {12, 0, 0};
+  cout &lt;&lt; noon.h &lt;&lt; ":" &lt;&lt; noon.m &lt;&lt; ":" &lt;&lt; noon.s &lt;&lt; "\n";
+  noon.h = 13;                 // خطأ
+  return 0;
+}
+</pre><div class="o er"><b>✖ خطأ المترجم Compile error</b><pre>line 8: error: assignment of member 'Time::h' in read-only object</pre></div></div></div></section>
+<section class="s" id="s17"><h2 class="r"><small>16 / المقارنة الحاسمة</small>المصفوفات مقابل السجلات</h2>
+<div class="r" style="overflow-x:auto"><table>
+<tr><th></th><th>المصفوفات Arrays</th><th>السجلات Structs</th></tr>
+<tr><td>التعريف</td><td>مُعرَّفة مسبقاً في اللغة</td><td>يعرّفها المبرمج</td></tr>
+<tr><td>التجانس</td><td>متجانسة: نوع واحد</td><td>غير متجانسة: أنواع مختلفة</td></tr>
+<tr><td>الوصول</td><td>بالدليل <code>a[i]</code></td><td>باسم الحقل <code>t.h</code> أو <code>p-&gt;h</code></td></tr>
+<tr><td>التمرير للدوال</td><td>بالمرجع فقط (عنوان البداية)</td><td>بالقيمة افتراضياً، أو بالمرجع/المؤشر</td></tr>
+<tr><td>الإسناد</td><td>لا تُسنَد مصفوفة إلى أخرى مباشرة</td><td>يمكن <code>v = d</code></td></tr>
+<tr><td>القيم الابتدائية</td><td><code>{1, 2}</code> والباقي أصفار</td><td><code>{20, 45}</code> والباقي أصفار</td></tr>
+<tr><td>المقارنة</td><td>عنصراً عنصراً</td><td>حقلاً حقلاً (لا <code>==</code>)</td></tr>
+<tr><td>مثال</td><td>درجات 30 طالباً</td><td>بيانات طالب واحد</td></tr></table></div>
+<div class="g r"><div class="card"><h3>اختر المصفوفة إذا…</h3><p>كل العناصر من نوع واحد وتريد المرور عليها بحلقة: درجات، أرقام، حروف.</p></div><div class="card"><h3>اختر السجل إذا…</h3><p>الكيان له صفات مختلفة الأنواع: طالب، موظف، تاريخ، كتاب.</p></div><div class="card"><h3>وإذا احتجت الاثنين…</h3><p>استخدم مصفوفة سجلات: كل صف طالب، والجدول كله مصفوفة.</p></div></div></section>
+<section class="s" id="s18"><h2 class="r"><small>17 / الخاتمة</small>ما الذي تعلمناه؟</h2>
+<div class="g r">
+<div class="card"><h3>المصفوفات</h3><p>خانات متتالية متجانسة، دليلها من 0 إلى N-1، والسلسلة تنتهي بـ <code>'\0'</code>. تُهيّأ بقائمة قيم، وتُفرز، وتتعدد أبعادها.</p></div>
+<div class="card"><h3>السجلات</h3><p>تجمع أنواعاً مختلفة في كيان واحد، وتُقرأ حقولها بالنقطة أو بالسهم، وتُمرَّر بالقيمة أو بالمرجع.</p></div>
+<div class="card"><h3>معاً</h3><p>مصفوفة سجلات = قاعدة بيانات صغيرة يمكن فرزها وتمريرها للدوال.</p></div>
+<div class="card warn"><h3>أخطاء شائعة</h3><p>تجاوز حدود المصفوفة، ونسيان <code>'\0'</code>، وتعديل ثابت، ونسيان <code>;</code> بعد struct، وظن أن السجل يُمرَّر بالمرجع تلقائياً، ومقارنة سجلين بـ <code>==</code>.</p></div></div>
+<h2 class="r" style="text-align:center;color:var(--green)">شكراً لكم، والنقاش مفتوح</h2></section>
+<div id="nav"><a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a><a href="#s5">5</a><a href="#s6">6</a><a href="#s7">7</a><a href="#s8">8</a><a href="#s9">9</a><a href="#s10">10</a><a href="#s11">11</a><a href="#s12">12</a><a href="#s13">13</a><a href="#s14">14</a><a href="#s15">15</a><a href="#s16">16</a><a href="#s17">17</a><a href="#s18">18</a></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const S=[...document.querySelectorAll('.s')],$=id=>document.getElementById(id),L=[...document.querySelectorAll('#nav a')];let c=0;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+S.forEach(s=>[...s.children].forEach((e,i)=>e.style.setProperty('--i',Math.min(i,8))));
+function go(n,u){c=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>s.classList.toggle('on',i==c));L.forEach((a,i)=>a.classList.toggle('cur',i==c));$('pb').style.width=(c+1)/S.length*100+'%';$('cnt').textContent=(c+1)+' / '+S.length;window.__p=c;document.body.dataset.p=c;window.say&&window.say(c);scrollTo(0,0);if(!u)try{history.replaceState(null,'','#s'+(c+1))}catch(e){}}
+L.forEach((a,i)=>a.onclick=e=>{e.preventDefault();go(i)});$('pv').onclick=()=>go(c-1);$('nx').onclick=()=>go(c+1);
+document.onkeydown=e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(['ArrowLeft','PageDown'].includes(e.key))go(c+1);else if(['ArrowRight','PageUp'].includes(e.key))go(c-1)};
+let tx=0;document.ontouchstart=e=>tx=e.touches[0].clientX;document.ontouchend=e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>90&&!e.target.closest('pre,table,#mas,input,.row'))go(c+(d<0?1:-1))};
+const say=t=>window.byteSay&&window.byteSay(t);
+const cell=(l,v,x='',d=0,e='')=>`<div class="cell ${x}" style="animation-delay:${d}s"><small>${l}</small><b>${esc(v)}</b>${e}</div>`;
+
+/* ===== تلوين الشيفرة + زر النسخ ===== */
+const TY='int|float|double|char|bool|void|long|Time|stud|date|Book|Point|Wrap|Person|Employee',KW='const|struct|return|for|while|do|if|else|new|delete|using|namespace|true|false|break';
+const RX=new RegExp('(\\/\\/[^\\n]*)|("(?:\\\\.|[^"\\\\\\n])*")|(\'(?:\\\\.|[^\'\\\\\\n])+\')|(#[a-z]+[^\\n]*)|\\b(\\d+\\.?\\d*)\\b|\\b('+TY+')\\b|\\b('+KW+')\\b','g');
+document.querySelectorAll('pre.code').forEach(p=>{const raw=p.textContent;
+ let out='',last=0,m;RX.lastIndex=0;while((m=RX.exec(raw))){out+=esc(raw.slice(last,m.index));const x=esc(m[0]);out+=m[1]?'<span class="cm">'+x+'</span>':m[2]||m[3]?'<span class="st">'+x+'</span>':m[4]?'<span class="pp">'+x+'</span>':m[5]?'<span class="nu">'+x+'</span>':m[6]?'<span class="t">'+x+'</span>':'<span class="k">'+x+'</span>';last=RX.lastIndex}out+=esc(raw.slice(last));p.innerHTML=out;
+ const w=document.createElement('div');w.className='cw';p.parentNode.insertBefore(w,p);w.appendChild(p);const b=document.createElement('button');b.className='cp';b.textContent='copy';b.onclick=()=>{try{navigator.clipboard.writeText(raw);b.textContent='✔';setTimeout(()=>b.textContent='copy',1200)}catch(e){}};w.appendChild(b)});
+
+/* ===== تبويبات الأمثلة ===== */
+document.querySelectorAll('.ex').forEach(ex=>ex.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{ex.querySelectorAll('.tb,.pn').forEach(x=>x.classList.remove('on'));b.classList.add('on');const p=$(b.dataset.t);p.classList.add('on');if(p.dataset.tip)say(p.dataset.tip)}));
+
+/* ===== الشريحة 1: احتياط إن لم يعمل WebGL ===== */
+if(!window.THREE)$('hero').innerHTML='{ '.concat([1,2,34,56,24,14].map((v,i)=>cell('['+i+']',v,'',i*.12)).join(''),' }');
+
+/* ===== الشريحة 3: المصفوفة في الذاكرة والدليل ===== */
+const M=[5,13,-15,78,40,9],hx=i=>'0x'+(4096+4*i).toString(16);
+$('mem').innerHTML=M.map((v,i)=>cell('A['+i+']',v,'',i*.12,'<i>'+hx(i)+'</i>')).join('');
+const hlMem=i=>[...$('mem').children].forEach((x,k)=>x.classList.toggle('hl',k===i));
+$('mem').onclick=e=>{const k=e.target.closest('.cell');if(!k)return;const i=[...$('mem').children].indexOf(k);hlMem(i);$('memo').textContent='A['+i+'] = '+M[i]+'  →  address = 0x1000 + '+i+' × sizeof(int) = '+hx(i);say('الخانة A['+i+'] تقع بعد '+(4*i)+' بايت من بداية المصفوفة.')};
+let vb=3,vc=2;
+function drawSub(){$('subc').innerHTML='<span>b =</span><button class="btn sm" data-a="b-">−</button><b>'+vb+'</b><button class="btn sm" data-a="b+">+</button><span>&nbsp; c =</span><button class="btn sm" data-a="c-">−</button><b>'+vc+'</b><button class="btn sm" data-a="c+">+</button>';const k=vb+vc;if(k>5){$('subo').textContent='A[b+c] = A['+k+']  →  out of range! (undefined behavior)';$('subo').style.color='var(--red)';hlMem(-1)}else{$('subo').textContent='A[b+c] = A['+vb+'+'+vc+'] = A['+k+'] = '+M[k];$('subo').style.color='';hlMem(k)}}
+$('subc').onclick=e=>{const a=e.target.closest('button');if(!a)return;const d=a.dataset.a;if(d=='b-')vb=Math.max(0,vb-1);if(d=='b+')vb=Math.min(5,vb+1);if(d=='c-')vc=Math.max(0,vc-1);if(d=='c+')vc=Math.min(5,vc+1);drawSub();if(vb+vc>5)say('انتبه! الدليل خرج عن حدود المصفوفة، والمترجم لن ينبّهك.')};drawSub();
+
+/* ===== الشريحة 6: مصفوفة حروف ===== */
+function drawStr(){let s=$('strin').value.slice(0,9);const n=s.length;$('chr').innerHTML=[...s,'\\0'].map((v,i)=>cell('['+i+']',v,i==n?'nul':'',i*.05)).join('');$('strlab').textContent='char s[ ] = "'+s+'"  →  '+n+' حروف + \'\\0\' = '+(n+1)+' خانات'}
+$('strin').oninput=drawStr;drawStr();
+
+/* ===== الشريحة 7: الفرز الفقاعي ===== */
+let A,pass,i,done,tm,cmp,swp;
+function drawB(j,msg,hold,sw){$('bs').innerHTML=A.map((v,k)=>cell('a['+k+']',v,(k==j||k==j+1?(sw?'sw ':'hl '):'')+(done||k>=A.length-pass+1?'ok':''))).join('');$('bm').textContent=msg;$('bh').textContent='hold = '+hold;$('bst').textContent='pass '+Math.min(pass,A.length-1)+' | comparisons: '+cmp+' | swaps: '+swp}
+function rst(){clearInterval(tm);$('bplay').textContent='تشغيل';A=[34,2,56,14,1,24];pass=1;i=0;done=false;cmp=swp=0;drawB(-1,'اضغط «خطوة» لبدء المرور الأول','—')}
+function step(){if(done)return;let m,h='—',sw=false;cmp++;if(A[i]>A[i+1]){h=A[i];sw=true;swp++;m='a['+i+']='+A[i]+' > a['+(i+1)+']='+A[i+1]+' → تبديل عبر hold';[A[i],A[i+1]]=[A[i+1],A[i]];if(swp==1)say('أول تبديل! حفظنا القيمة في hold كي لا تضيع.')}else m='a['+i+']='+A[i]+' ≤ a['+(i+1)+']='+A[i+1]+' → لا تبديل';const j=i;i++;if(i>=A.length-pass){pass++;i=0;if(pass>=A.length){done=true;clearInterval(tm);$('bplay').textContent='تشغيل';m+='  ✔ تم الفرز';say('تم الفرز بعد '+cmp+' مقارنة و'+swp+' تبديل!')}}drawB(j,m,h,sw)}
+$('bstep').onclick=step;$('brst').onclick=rst;$('bplay').onclick=()=>{if($('bplay').textContent=='إيقاف'){clearInterval(tm);$('bplay').textContent='تشغيل'}else{if(done)rst();$('bplay').textContent='إيقاف';tm=setInterval(step,700)}};rst();
+
+/* ===== الشريحة 8: المصفوفة الثنائية ===== */
+const MX=[[1,2,3,4],[5,6,7,8],[9,10,11,12]];let tr=false,sel=-1;
+function drawMx(){const R=tr?4:3,C=tr?3:4;let h='';for(let a=0;a<R;a++){h+='<div class="row">';for(let b=0;b<C;b++){const v=tr?MX[b][a]:MX[a][b];h+=cell((tr?'b':'a')+'['+a+']['+b+']',v,'',0).replace('class="cell','data-i="'+a+'" data-j="'+b+'" class="cell')}h+='</div>'}$('mx').innerHTML='<div style="display:flex;flex-direction:column;gap:8px;align-items:center">'+h+'</div>';$('mxm').innerHTML=MX.flat().map((v,k)=>cell(k,v,'mini'+(k===sel?' hl':''),0)).join('');$('mxt').textContent=tr?'اعرض الأصلية':'اعرض المنقول'}
+$('mx').onclick=e=>{const k=e.target.closest('.cell');if(!k)return;const a=+k.dataset.i,b=+k.dataset.j;document.querySelectorAll('#mx .cell').forEach(x=>x.classList.remove('hl'));k.classList.add('hl');if(tr){sel=b*4+a;$('mxo').textContent='b['+a+']['+b+'] = a['+b+']['+a+'] = '+MX[b][a]+'   // المنقول: الصف والعمود يتبادلان'}else{sel=a*4+b;$('mxo').textContent='a['+a+']['+b+'] = '+MX[a][b]+'  →  الموضع = '+a+'×4 + '+b+' = '+sel+'  →  address = 0x2000 + '+sel+'×4 = 0x'+(8192+4*sel).toString(16);say('المصفوفة الثنائية تُخزَّن صفاً صفاً: موضعها = الصف × عدد الأعمدة + العمود.')}[...$('mxm').children].forEach((x,q)=>x.classList.toggle('hl',q===sel))};
+$('mxt').onclick=()=>{tr=!tr;sel=-1;$('mxo').textContent=tr?'المنقول b[j][i] = a[i][j]: الصفوف أصبحت أعمدة (3×4 ← 4×3)':'';drawMx();if(tr)say('المنقول: الصف الأول صار العمود الأول!')};drawMx();
+
+/* ===== الشريحة 9: Palindrome ===== */
+function drawPal(){const s=$('pin').value.slice(0,11),n=s.length;let ok=true,h='';[...s].forEach((ch,k)=>{const o=n-1-k,mid=k===o,bad=!mid&&ch!==s[o];if(bad)ok=false;h+=cell(k,ch,mid?'':bad?'bad':'ok',0)});$('pcells').innerHTML=h;$('pout').textContent=n?(ok?'"'+s+'" → palindrome ✔  (s[i] == s[len-1-i] لكل i)':'"'+s+'" → not palindrome ✘'):'اكتب نصاً'}
+$('pin').oninput=drawPal;drawPal();
+
+/* ===== الشريحة 12: حقول السجل ===== */
+const F={h:10,m:37,s:49};
+$('st').innerHTML=Object.keys(F).map((k,n)=>cell('int '+k,F[k],'',n*.12,'<i>+'+4*n+' bytes</i>').replace('class="cell','id="f'+k+'" class="cell')).join('');
+$('sb').innerHTML=['t1.h','t1.m','t1.s','t2-&gt;h','t2-&gt;m','t2-&gt;s'].map(t=>`<button class="btn" style="font-family:var(--mono)">${t}</button>`).join('');
+$('sb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.textContent,k=t.slice(-1),p=t.includes('->');for(const x in F)$('f'+x).classList.remove('hl');$('f'+k).classList.add('hl');$('so').textContent=t+' = '+F[k]+(p?'   // (*t2).'+k+' عبر العنوان &t1':'   // الوصول المباشر');say(p?'السهم يتّبع العنوان المخزّن في المؤشر ليصل للحقل.':'النقطة تصل للحقل مباشرة من المتغير.')};
+
+/* ===== الشريحة 13: التمرير بالقيمة والمرجع ===== */
+function drawPw(mode,orig,copy){$('pw').innerHTML='<div class="row"><div class="card" style="direction:ltr"><div class="mu" style="font:12px var(--mono)">t (في main)</div><div class="out" style="color:var(--tx)">'+orig+'</div></div>'+(copy?'<div class="card" style="direction:ltr;border-color:var(--amb)"><div class="mu" style="font:12px var(--mono)">t (نسخة داخل الدالة)</div><div class="out" style="color:var(--amb)">'+copy+'</div></div>':'')+'</div>'}
+let pwBusy=0;
+function pwRun(ref){drawPw('',ref?'10:37:49':'10:37:49',ref?'':'10:37:49');$('pwm').textContent=ref?'resetRef(t): الدالة تأخذ عنوان t نفسه ...':'resetVal(t): تُنسخ t كاملة إلى معامل الدالة ...';setTimeout(()=>{if(ref){drawPw('','0:0:0','');$('pwm').textContent='تعديل الأصل: t.h = t.m = t.s = 0 ✔ (بلا نسخ)';say('بالمرجع: عدّلنا الأصل نفسه دون أن ننسخه.')}else{drawPw('','10:37:49','0:0:0');$('pwm').textContent='تغيّرت النسخة فقط، وبقي الأصل 10:37:49 كما هو!';say('بالقيمة: النسخة تغيّرت، أما الأصل فبقي سليماً.')}},900)}
+$('pwv').onclick=()=>pwRun(false);$('pwr').onclick=()=>pwRun(true);drawPw('','10:37:49','');
+
+/* ===================== بايت: المساعد العائم ===================== */
+const T=[
+[],
+["مئة متغيّر؟ لا شكراً! مصفوفة واحدة وحلقة تكفيان.","الحلقة تكرّر العمل، والمصفوفة تكرّر البيانات.","جرّب التبويبات تحت: كل مثال له مخرجاته الحقيقية."],
+["كل مكعب خانة في الذاكرة. اضغط على أي خانة لترى عنوانها!","العدّ يبدأ من 0. لذلك آخر خانة في مصفوفة من 6 هي A[5].","غيّر b و c وانظر كيف يُحسب الدليل قبل الوصول للخانة."],
+["بين القوسين تكتب الحجم عند التصريح، وتكتب الدليل عند الاستعمال.","{0} تصفّر كل الخانات. والقيم الناقصة تصبح أصفاراً.","المترجم يرفض القيم الزائدة، لكنه لا يراقب خروج الدليل أثناء التنفيذ!"],
+["الثابت const يضبط الحجم في مكان واحد، فتعدّله بسهولة.","حاول تغيير ثابت وسترى المترجم يعترض 😄","تبويب size_change يوضح لماذا الثابت أفضل من الرقم المباشر."],
+["السلسلة النصية تنتهي بحرف صفري خفي '\\0' فلا تنسَه.","اكتب كلمة في الخانة لترى '\\0' تلتصق بآخرها.","cin يتوقف عند أول فراغ، أما cout فيتوقف عند '\\0'."],
+["في كل مرور تطفو أكبر قيمة إلى النهاية. جرّب زر «خطوة»!","hold هو الصندوق المؤقت الذي ينقذ القيمة أثناء التبديل.","الفرز الفقاعي سهل لكنه بطيء مع المصفوفات الكبيرة."],
+["الجدول صفوف وأعمدة: a[i][j] يعني الصف i والعمود j.","في الذاكرة تُخزَّن الصفوف الواحد بعد الآخر. اضغط خانة لترى موضعها.","زر المنقول يبدّل الصف والعمود، جرّبه!"],
+["هذه تمارين المرجع محلولة. اختر تبويباً وشاهد النتيجة.","جرّب كلمة palindrome بنفسك في الأسفل: radar أو level!","أفضل طريقة للتعلّم: غيّر القيم في الشيفرة وتوقّع الناتج."],
+["هنا ننتقل إلى المصفوفات الثنائية في تمارين الجداول.","القطر الرئيسي i = j، والثانوي i + j = n - 1.","المنقول: b[j][i] = a[i][j]."],
+["المصفوفة تكرار لنوع واحد، والسجل تركيب لأنواع شتى.","struct يعرّف نمطاً جديداً ولا يحجز ذاكرة حتى نصرّح عن متغير منه.","لا تنسَ الفاصلة المنقوطة بعد قوس السجل الأخير!"],
+["النقطة للمتغيّر، والسهم للمؤشر. جرّب الأزرار!","حجم السجل هو مجموع أحجام حقوله: 3 × 4 = 12 بايت.","p->h تعني (*p).h"],
+["بالقيمة تنسخ، وبالمرجع تعدّل الأصل. جرّب الزرين!","const & تعني: لا نسخ ولا تعديل.","المصفوفة تذهب بالعنوان تلقائياً، أما السجل فيُنسخ."],
+["سجل داخل سجل: نقطتان للوصول إلى أعماق الحقول.","عرّف السجل الداخلي قبل الخارجي.","مع المؤشر: p->t.h، سهم ثم نقطة."],
+["هنا تلتقي المصفوفة بالسجل: مصفوفة من الطلاب.","كل صف في الجدول سجل، والجدول كله مصفوفة.","نبدّل سجلاً كاملاً بسطر واحد: w = s[j]."],
+["لا يمكن مقارنة سجلين بـ ==، قارن الحقول واحداً واحداً.","const Time يجعل السجل للقراءة فقط.","قائمة القيم: ما نقص منها يأخذ الصفر."],
+["المصفوفة متجانسة والسجل غير متجانس: هذا أهم فرق.","المصفوفة تعرف بالدليل، والسجل بالاسم.","الإسناد بـ = يعمل للسجل ولا يعمل للمصفوفة."],
+["شكراً لكم! سعدتُ برفقتكم، هل من أسئلة؟ 🎉","انقر مرتين على بايت لأقوم بدورة احتفالية!"]
+];
+(function(){
+ const mas=$('mas'),mw=$('mw'),bb=$('bb');let S=()=>mw.clientWidth||128;
+ const pos={x:16,y:Math.max(80,innerHeight-S()-150)},vel={x:0,y:0};let drag=null,follow=false,px=innerWidth/2,py=innerHeight/2,cur=0,ti=0,ty,hideT,spinT=-9,last=performance.now(),t0=last;
+ window.__tk=0;
+ function speak(s){if(!s||mas.classList.contains('hid'))return;clearInterval(ty);clearTimeout(hideT);bb.innerHTML='<span class="gh"></span><span class="ty"></span>';bb.firstChild.textContent=s;const el=bb.lastChild;bb.classList.add('show');window.__tk=performance.now()+s.length*26+300;let k=0;ty=setInterval(()=>{el.textContent=s.slice(0,++k);if(k>=s.length){clearInterval(ty);hideT=setTimeout(()=>bb.classList.remove('show'),6500)}},26)}
+ window.byteSay=speak;window.say=n=>{cur=n;ti=0;speak(T[n]&&T[n][0])};
+ const next=()=>{const a=T[cur];if(!a||!a.length)return;ti=(ti+1)%a.length;speak(a[ti])};
+ $('mt').onclick=next;$('mf').onclick=()=>{follow=!follow;$('mf').classList.toggle('on',follow);speak(follow?'سأتبع مؤشرك الآن! 🧲':'حسناً، سأطفو بحرّية 🎈')};
+ $('mh').onclick=()=>{mas.classList.add('hid');$('mshow').classList.add('on')};$('mshow').onclick=()=>{mas.classList.remove('hid');$('mshow').classList.remove('on');speak('عدتُ! 🤖')};
+ addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY});
+ mw.addEventListener('pointerdown',e=>{if(e.button>0)return;drag={ox:e.clientX-pos.x,oy:e.clientY-pos.y,sx:e.clientX,sy:e.clientY,t:performance.now(),moved:0,h:[]};try{mw.setPointerCapture(e.pointerId)}catch(_){}mas.classList.add('drag');vel.x=vel.y=0;e.preventDefault()});
+ mw.addEventListener('pointermove',e=>{if(!drag)return;pos.x=e.clientX-drag.ox;pos.y=e.clientY-drag.oy;drag.moved=Math.max(drag.moved,Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy));drag.h.push([performance.now(),e.clientX,e.clientY]);if(drag.h.length>6)drag.h.shift()});
+ const up=e=>{if(!drag)return;const d=drag;drag=null;mas.classList.remove('drag');const h=d.h,n=performance.now();if(h.length>1&&n-h[h.length-1][0]<90){const a=h[0],b=h[h.length-1],dt=(b[0]-a[0])/1000||1;vel.x=Math.max(-1800,Math.min(1800,(b[1]-a[1])/dt));vel.y=Math.max(-1800,Math.min(1800,(b[2]-a[2])/dt))}if(d.moved<6&&n-d.t<500)next()};
+ mw.addEventListener('pointerup',up);mw.addEventListener('pointercancel',up);
+ mw.addEventListener('dblclick',()=>{spinT=(performance.now()-t0)/1000;vel.y=-520;speak('هوب! 🌀')});
+ const st={lx:0,ly:0,drag:false,spin:0};
+ function frame(now){const t=(now-t0)/1000,dt=Math.min(.05,(now-last)/1000)||.016;last=now;const sz=S(),minX=0,maxX=innerWidth-sz,minY=48,maxY=innerHeight-sz-96;
+  if(!drag){if(follow){const tx=px+80-sz/2,ty2=py+60-sz/2;vel.x+=((tx-pos.x)*16-vel.x*7)*dt;vel.y+=((ty2-pos.y)*16-vel.y*7)*dt}else{const f=Math.pow(.08,dt);vel.x*=f;vel.y*=f;if(Math.abs(vel.x)<4)vel.x=0;if(Math.abs(vel.y)<4)vel.y=0}pos.x+=vel.x*dt;pos.y+=vel.y*dt}
+  if(pos.x<minX){pos.x=minX;vel.x=Math.abs(vel.x)*.55}if(pos.x>maxX){pos.x=maxX;vel.x=-Math.abs(vel.x)*.55}if(pos.y<minY){pos.y=minY;vel.y=Math.abs(vel.y)*.55}if(pos.y>maxY){pos.y=maxY;vel.y=-Math.abs(vel.y)*.55}
+  const bob=Math.sin(t*2)*7,sway=Math.sin(t*.9)*5,tilt=Math.max(-22,Math.min(22,vel.x*.03))+Math.sin(t*1.3)*2;
+  mas.style.transform='translate3d('+pos.x+'px,'+pos.y+'px,0)';mw.style.transform='translate('+sway+'px,'+bob+'px) rotate('+tilt+'deg)';$('msh').style.transform='scale('+(1-bob/40)+')';
+  if(bb.classList.contains('show')){const w=bb.offsetWidth,h=bb.offsetHeight;let l=sz/2-w/2;if(pos.x+l<8)l=8-pos.x;if(pos.x+l+w>innerWidth-8)l=innerWidth-8-w-pos.x;bb.style.left=l+'px';bb.style.top=(pos.y-h-12>46?-(h+10):sz+44)+'px'}
+  st.lx=Math.max(-1,Math.min(1,(px-(pos.x+sz/2))/(innerWidth*.45)));st.ly=Math.max(-1,Math.min(1,(py-(pos.y+sz/2))/(innerHeight*.45)));st.drag=!!drag;const sp=(t-spinT)/.9;st.spin=sp>=0&&sp<1?1-Math.pow(1-sp,3):0;
+  try{window.__r3&&!mas.classList.contains('hid')&&window.__r3(t,st)}catch(e){console.warn(e);window.__r3=null;$('mc').style.display='none';$('mfb').style.display='block'}try{window.__hero&&window.__hero(t)}catch(e){console.warn(e);window.__hero=null}requestAnimationFrame(frame)}
+ requestAnimationFrame(frame);
+ addEventListener('resize',()=>{pos.x=Math.min(pos.x,innerWidth-S());pos.y=Math.min(pos.y,innerHeight-S()-96)});
+})();
+
+/* ===================== المشهد ثلاثي الأبعاد + مجسّم بايت ===================== */
+(function(){try{if(!window.THREE){$('mc').style.display='none';$('mfb').style.display='block';return}const T=THREE,PR=Math.min(devicePixelRatio||1,2),cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+ /* --- المشهد الرئيسي (الشريحة الأولى) --- */
+ const R=new T.WebGLRenderer({canvas:$('cv'),alpha:true,antialias:true});R.setPixelRatio(PR);
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(50,1,.1,200);sc.add(new T.AmbientLight(0xffffff,.75));const dl=new T.DirectionalLight(0xffffff,.9);dl.position.set(5,8,10);sc.add(dl);
+ function tex(a,b,col){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#161B22';g.fillRect(0,0,128,128);g.strokeStyle=col;g.lineWidth=7;g.strokeRect(4,4,120,120);g.fillStyle=col;g.textAlign='center';g.font='bold '+(a.length>3?40:56)+'px monospace';g.fillText(a,64,74);g.fillStyle='#8B949E';g.font='19px monospace';g.fillText(b,64,106);return new T.CanvasTexture(c)}
+ const cubes=[];function cube(a,b,col,hex,x,y,d){const m=new T.Mesh(new T.BoxGeometry(1.6,1.6,1.6),new T.MeshStandardMaterial({map:tex(a,b,col),roughness:.5}));m.add(new T.LineSegments(new T.EdgesGeometry(m.geometry),new T.LineBasicMaterial({color:hex})));m.userData={tx:x,ty:y,d:d,s:new T.Vector3((Math.random()-.5)*40,(Math.random()-.5)*26+8,-8-Math.random()*20),i:cubes.length};m.position.copy(m.userData.s);sc.add(m);cubes.push(m)}
+ [1,2,34,56,24,14].forEach((v,i)=>cube(String(v),'a['+i+']','#3FB950',0x3FB950,(i-2.5)*2.15,-1.4,.2+i*.18));
+ const box=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(7.4,2.8,2.8)),new T.LineBasicMaterial({color:0x58A6FF}));box.position.set(0,3.6,0);box.scale.setScalar(.01);sc.add(box);
+ [['10','int h','#58A6FF',0x58A6FF],['ali','char[]','#f0883e',0xf0883e],['95','float m','#db61a2',0xdb61a2]].forEach((q,i)=>cube(q[0],q[1],q[2],q[3],(i-1)*2.3,3.6,1.6+i*.2));
+ const N=160,pg=new T.BufferGeometry(),pa=new Float32Array(N*3);for(let i=0;i<N*3;i++)pa[i]=(Math.random()-.5)*(i%3==2?30:60);pg.setAttribute('position',new T.BufferAttribute(pa,3));const pts=new T.Points(pg,new T.PointsMaterial({color:0x58A6FF,size:.12,transparent:true,opacity:.6}));sc.add(pts);
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
+ cam.position.set(0,2,40);const lk=new T.Vector3(0,1,0),tp=new T.Vector3(),tl=new T.Vector3();
+ const hs=performance.now();
+ window.__hero=()=>{const t=(performance.now()-hs)/1000,p=window.__p||0,a=innerWidth/innerHeight,Z=Math.max(14,13/(.93*a));
+  if(p==0)tp.set(Math.sin(t*.3)*5+mx*3,2-my*2,Z);else tp.set(mx*3,-.5-my*2,Z*.9);tl.set(0,p==0?1:-1,0);if(t<3.2)tp.z+=(3.2-t)*6;cam.position.lerp(tp,.04);lk.lerp(tl,.05);cam.lookAt(lk);
+  cubes.forEach(m=>{const u=m.userData,e=cl((t-u.d)/1.8,0,1),k=1-Math.pow(1-e,3);m.position.set(u.s.x+(u.tx-u.s.x)*k,u.s.y+(u.ty-u.s.y)*k+Math.sin(t*1.6+u.i)*.12*e,u.s.z*(1-k));m.rotation.set((1-k)*5,(1-k)*7+Math.sin(t*.6+u.i)*.25*e,(1-k)*3)});
+  box.scale.setScalar(cl((t-1.8)/1.2,.01,1));box.rotation.y=Math.sin(t*.5)*.12;pts.rotation.y=t*.02;cubes.forEach(m=>m.visible=p==0);box.visible=p==0;R.render(sc,cam)};
+ /* --- مجسّم بايت --- */
+ const R2=new T.WebGLRenderer({canvas:$('mc'),alpha:true,antialias:true});R2.setPixelRatio(PR);R2.setSize(128,128,false);const s2=new T.Scene(),c2=new T.PerspectiveCamera(32,1,.1,60);c2.position.set(0,-.5,10.5);c2.lookAt(0,-.5,0);s2.add(new T.AmbientLight(0xffffff,.9));const l2=new T.DirectionalLight(0xffffff,.8);l2.position.set(3,5,8);s2.add(l2);
+ const TM=(c,e)=>new T.MeshToonMaterial({color:c,emissive:e||0}),SK=0xffe1cf,HR=0x58A6FF,HD=0x2f81f7,sp=new T.SphereGeometry(1,28,24);
+ const mk=(g,m,x,y,z,sx,sy,sz)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);if(sx)o.scale.set(sx,sy,sz);return o};
+ function eyeTex(){const c=document.createElement('canvas');c.width=128;c.height=160;const g=c.getContext('2d'),E=(x,y,a,b)=>{g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fill()};g.fillStyle='#fff';E(64,88,52,64);const gr=g.createLinearGradient(0,34,0,150);gr.addColorStop(0,'#1f6f35');gr.addColorStop(.5,'#3FB950');gr.addColorStop(1,'#58A6FF');g.fillStyle=gr;E(64,96,40,54);g.fillStyle='#0b1a12';E(64,100,19,29);g.fillStyle='#fff';E(46,70,12,15);E(80,126,7,8);g.strokeStyle='#1a1230';g.lineWidth=10;g.lineCap='round';g.beginPath();g.moveTo(8,56);g.quadraticCurveTo(64,4,120,40);g.stroke();return new T.CanvasTexture(c)}
+ const rb=new T.Group(),hd=new T.Group();hd.position.y=.15;
+ hd.add(mk(sp,TM(SK),0,0,0,1.05,.95,1),mk(sp,TM(HD),0,.1,-.25,1.2,1.12,1));
+ const cap=mk(new T.SphereGeometry(1.1,32,20,0,Math.PI*2,0,Math.PI*.42),TM(HR),0,.12,-.02);cap.rotation.x=-.3;hd.add(cap);
+ [-.72,-.38,-.05,.3,.65].forEach((x,i)=>{const c=mk(new T.ConeGeometry(.21,.6+(i%2)*.12,8),TM(HR),x,.62,Math.sqrt(Math.max(.2,1-(x/1.05)**2))*.95+.04);c.rotation.z=Math.PI;c.rotation.y=-x*.5;hd.add(c)});
+ const tails=[];[-1,1].forEach(s=>{const g=new T.Group();g.position.set(s*1.0,.5,-.45);g.add(mk(sp,TM(HR),s*.12,-.85,0,.32,1,.32),mk(sp,TM(0x3FB950,0x3FB950),0,0,0,.15,.15,.15));hd.add(g);tails.push(g)});
+ const hp=new T.Mesh(new T.TorusGeometry(1.15,.07,8,40,Math.PI),TM(0x30363d));hp.position.y=.05;hd.add(hp);
+ [-1,1].forEach(s=>{const c=mk(new T.CylinderGeometry(.3,.3,.2,18),TM(0x3FB950,0x1f6f35),s*1.12,0,0);c.rotation.z=Math.PI/2;hd.add(c)});
+ const ahg=new T.Group();ahg.position.set(0,1,.1);ahg.add(mk(new T.ConeGeometry(.08,.5,6),TM(HR),0,.25,0));hd.add(ahg);
+ const em=new T.MeshBasicMaterial({map:eyeTex(),transparent:true,side:T.DoubleSide}),ep=new T.PlaneGeometry(.52,.65),eL=new T.Mesh(ep,em),eR=new T.Mesh(ep,em);eL.position.set(-.43,-.08,.94);eL.rotation.y=-.28;eR.position.set(.43,-.08,.94);eR.rotation.y=.28;eR.scale.x=-1;hd.add(eL,eR);
+ [-1,1].forEach(s=>{const b=new T.Mesh(new T.CircleGeometry(.14,16),new T.MeshBasicMaterial({color:0xff8fa3,transparent:true,opacity:.55}));b.position.set(s*.58,-.42,.76);b.rotation.y=s*.55;hd.add(b)});
+ const sm=new T.Mesh(new T.TorusGeometry(.1,.02,6,16,Math.PI),TM(0xb4545f));sm.position.set(0,-.36,.92);sm.rotation.z=Math.PI;const mo=mk(sp,TM(0x6b1f2a),0,-.42,.92,.06,.04,.03);mo.visible=false;hd.add(sm,mo);
+ const body=mk(sp,TM(0x21262d),0,-1.55,0,.72,.7,.5);rb.add(body,mk(new T.BoxGeometry(.26,.26,.05),TM(0x3FB950,0x3FB950),0,-1.5,.5),hd);
+ const arm=s=>{const g=new T.Group();g.position.set(s*.85,-1.25,0);g.add(mk(sp,TM(0x21262d),0,-.4,0,.2,.5,.2),mk(sp,TM(SK),0,-.92,0,.17,.17,.17));rb.add(g);return g},aLg=arm(-1),aRg=arm(1);
+ s2.add(rb);let armR=.15,armL=-.15;
+ window.__r3=(t,st)=>{rb.position.y=Math.sin(t*2)*.05;hd.rotation.y=st.lx*.7;hd.rotation.x=st.ly*.4;hd.rotation.z=Math.sin(t*1.3)*.03+(st.drag?Math.sin(t*9)*.08:0);
+  const tR=st.drag?2.5+Math.sin(t*10)*.3:t<4?2.4+Math.sin(t*8)*.35:.15+Math.sin(t*1.2)*.04,tL=st.drag?-2.5-Math.sin(t*10+1)*.3:-.15-Math.sin(t*1.2)*.04;armR+=(tR-armR)*.15;armL+=(tL-armL)*.15;aRg.rotation.z=armR;aLg.rotation.z=armL;
+  tails.forEach((g,i)=>g.rotation.z=(i?1:-1)*.1+Math.sin(t*2+i*1.7)*.12);ahg.rotation.z=-.3+Math.sin(t*3)*.18;rb.rotation.y=st.spin*Math.PI*2;
+  const bl=(t%3.6)<.13?.08:1;eL.scale.y=eR.scale.y=bl;const tk=performance.now()<(window.__tk||0)||st.drag;mo.visible=tk;sm.visible=!tk;if(tk)mo.scale.set(.06+.02*Math.sin(t*22),.03+.07*Math.abs(Math.sin(t*18)),.03);
+  R2.render(s2,c2)};
+}catch(e){console.warn(e);$('mc').style.display='none';$('mfb').style.display='block'}})();
+
+/* ===== صفحة المقدمة: الأعداد الطائرة ===== */
+(function(){const bd=document.body,bt=$('istart');
+ if(+((location.hash.match(/s(\d+)/)||[])[1]||1)>1||!window.THREE){bd.classList.remove('intro');return}
+ let ok=0;const end=()=>{if(!ok||!bd.classList.contains('intro'))return;bd.classList.remove('intro');go(0,1)};
+ setTimeout(()=>{ok=1;bt.classList.add('rdy')},4200);
+ bt.onclick=end;addEventListener('keydown',e=>{if(['Enter',' ','ArrowLeft','ArrowRight'].includes(e.key))end()});
+})();
+go(+((location.hash.match(/s(\d+)/)||[])[1]||1)-1,1);
+</script>
+</body>
+</html>

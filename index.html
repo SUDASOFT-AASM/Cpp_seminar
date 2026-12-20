@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المصفوفات والسجلات في C++</title>
+<meta name="claude:search" content="عرض تقديمي تفاعلي بالعربية لسمنار أكاديمي عن المصفوفات والسجلات (Arrays وStructs) في لغة C++. يتضمن محاكاة لتخزين المصفوفة في الذاكرة، والفرز الفقاعي خطوة بخطوة، والوصول لحقول السجل بالنقطة والمؤشر، وجدول مقارنة وملاحظات المتحدث. تصميم داكن تقني.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D1117;--card:#161B22;--bd:#30363D;--blue:#58A6FF;--green:#3FB950;--tx:#E6EDF3;--mu:#8B949E;--ar:'IBM Plex Sans Arabic',Cairo,system-ui,sans-serif;--mono:'JetBrains Mono','Fira Code',ui-monospace,Consolas,monospace;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--ar)}
+*{box-sizing:border-box}
+#pb{position:fixed;top:env(safe-area-inset-top,0px);right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--blue));transition:width .4s;z-index:5}
+.s{padding:74px 5vw 44px;display:none;flex-direction:column;gap:16px;min-height:100vh;justify-content:center;padding-bottom:90px}.s{position:relative;z-index:1}.s.on{display:flex;animation:in .45s ease}#s1{justify-content:flex-end;background:linear-gradient(transparent 50%,#0D1117cc)}#s1 h1,#s1 p{text-shadow:0 2px 14px #000}#hero{flex:1;min-height:30vh}#cv{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:.3;transition:opacity .9s}body[data-p="0"] #cv{opacity:1}.o b{display:block;font:600 12px var(--mono);color:var(--blue);margin:0 0 4px}.o pre{border-color:#1f6f35;background:#07110b;color:#7ee787;margin-top:0}#mas{display:none;position:fixed;left:8px;bottom:62px;z-index:6;align-items:flex-end;gap:4px;direction:ltr}#mc{width:112px;height:112px;cursor:pointer}#bb{background:var(--card);border:1px solid var(--blue);border-radius:12px 12px 12px 2px;padding:8px 12px;font-size:13px;line-height:1.7;max-width:min(240px,62vw);direction:rtl;opacity:0;transform:scale(.8);transform-origin:left bottom;transition:.3s;pointer-events:none}#bb.show{opacity:1;transform:none}#bar{position:fixed;bottom:0;left:0;right:0;display:flex;gap:10px;justify-content:center;align-items:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 45%);z-index:5}#cnt{font:13px var(--mono);color:var(--mu);min-width:56px;text-align:center}
+.s>*{max-width:1000px;width:100%;margin-inline:auto;flex-shrink:0}
+.on .r{animation:up .6s both;animation-delay:calc(var(--i,0)*.09s)}
+@keyframes in{from{opacity:0;transform:translateX(-30px)}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+h1{font-size:clamp(30px,6vw,56px);margin:0;color:var(--blue);line-height:1.3}
+h2{font-size:clamp(22px,3.6vw,34px);margin:0;color:var(--blue)}
+h2 small{color:var(--green);font:600 14px var(--mono);display:block;margin-bottom:4px}
+p{margin:0;line-height:1.9;color:var(--tx)}.mu{color:var(--mu)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px}
+.card h3{margin:0 0 6px;font-size:17px;color:var(--green)}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+pre{margin:0;direction:ltr;text-align:left;font:13px/1.7 var(--mono);color:var(--green);overflow-x:auto;background:#0b0f14;border:1px solid var(--bd);border-radius:10px;padding:12px 14px}
+code{font-family:var(--mono);color:var(--green);direction:ltr;unicode-bidi:isolate}
+.row{display:flex;gap:8px;direction:ltr;justify-content:center;flex-wrap:wrap}
+.cell{min-width:62px;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:6px 8px;text-align:center;font-family:var(--mono);cursor:pointer;transition:all .35s;animation:pop .5s both;display:flex;flex-direction:column;gap:2px}
+.cell small{color:var(--mu);font-size:11px}.cell b{font-size:20px;color:var(--tx)}.cell i{font-style:normal;font-size:10px;color:var(--mu)}
+.cell.hl{border-color:var(--blue);box-shadow:0 0 14px #58A6FF66;transform:translateY(-6px)}
+.cell.sw{border-color:var(--green);box-shadow:0 0 14px #3FB95099}
+.cell.ok b{color:var(--green)}
+.cell.nul b{color:#f0883e}
+.btn{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 14px;font:600 14px var(--ar);cursor:pointer}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.out{font:14px var(--mono);color:var(--green);direction:ltr;text-align:left;min-height:24px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border:1px solid var(--bd);padding:10px 12px;text-align:right}
+th{background:var(--card);color:var(--blue)}td:first-child{color:var(--green);font-weight:600}
+#nav{position:fixed;top:calc(3px + env(safe-area-inset-top,0px));left:0;right:0;display:flex;gap:6px;justify-content:center;padding:8px;background:#0D1117ee;backdrop-filter:blur(8px);z-index:5;border-bottom:1px solid var(--bd);overflow-x:auto}#nav a{font:600 12px var(--mono);color:var(--mu);text-decoration:none;padding:4px 10px;border:1px solid var(--bd);border-radius:6px}#nav a.cur{color:var(--green);border-color:var(--green)}
+#ld{position:fixed;inset:0;background:var(--bg);display:flex;gap:10px;align-items:center;justify-content:center;z-index:9;font:700 clamp(32px,8vw,56px) var(--mono);color:var(--green);transition:opacity .6s,visibility .6s}#ld.x{opacity:0;visibility:hidden}#ld{animation:gone .1s 3s forwards}@keyframes gone{to{opacity:0;visibility:hidden}}#ld span{animation:pop .7s infinite alternate}
+.tag{display:inline-block;font:600 13px var(--mono);border:1px solid var(--bd);border-radius:6px;padding:3px 8px;color:var(--blue);background:var(--card)}
+.ptr{font:13px var(--mono);color:var(--blue);direction:ltr;text-align:center}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="mas"><canvas id="mc"></canvas><div id="bb"></div></div>
+<div id="pb"></div>
+
+<div id="bar"><button class="btn" id="pv">▶ السابق</button><span id="cnt">1 / 10</span><button class="btn" id="nx">التالي ◀</button></div>
+<section class="s on" id="s1">
+<div class="r" id="hero"></div>
+<h1 class="r" style="text-align:center">المصفوفات والسجلات<br>في لغة C++</h1>
+<p class="r mu" style="text-align:center">من المتغيّر المفرد إلى هياكل البيانات</p>
+<p class="r" style="text-align:center"><span class="tag">المقدّم: أحمد عاطف صدّيق محمد</span></p>
+</section>
+
+<section class="s" id="s2">
+<h2 class="r"><small>01 / التمهيد</small>لماذا نحتاج إلى تنظيم البيانات؟</h2>
+<div class="g r">
+<div class="card"><h3>المشكلة</h3><p>لحساب مجموع 100 درجة، هل نصرّح بمئة متغيّر <code>a1 … a100</code>؟</p><pre>int a1, a2, a3, /* ... */ a100;</pre></div>
+<div class="card"><h3>الحل الأول: المصفوفة</h3><p>اسم واحد، ونوع واحد، وخانات متتالية يُميَّز بينها بالدليل.</p></div>
+<div class="card"><h3>الحل الثاني: السجل</h3><p>حين تختلف أنواع البيانات (اسم، أعداد، معدّل) نجمعها تحت اسم واحد.</p></div>
+</div>
+<p class="r">بدل مئة متغيّر نكتب مصفوفة واحدة ونمرّ عليها بحلقة <code>for</code>: الدليل <code>i</code> يتغيّر والاسم ثابت. وهذا سر قوة المصفوفة: نحوّل التكرار في البيانات إلى تكرار في الحلقة.</p>
+<pre class="r">#include &lt;iostream&gt;
+using namespace std;
+int main() {
+  int a[10] = {1, 12, 5, 4, 8, 9, 7, 32, 65, 91};
+  int sum = 0;
+  for (int i = 0; i &lt; 10; i++)
+    sum += a[i];
+  cout &lt;&lt; "sum = " &lt;&lt; sum;   // sum = 234
+  return 0;
+}</pre>
+<div class="o r"><b>▶ المخرجات Output</b><pre>sum = 234</pre></div>
+
+</section>
+
+<section class="s" id="s3">
+<h2 class="r"><small>02 / المحور الأول: Arrays</small>المصفوفة: خانات متتالية في الذاكرة</h2>
+<p class="r">مجموعة من خانات الذاكرة المتتالية، لها الاسم والنمط نفسه، ويبدأ دليلها من <code>0</code> وينتهي عند <code>N-1</code>. اضغط على أي خانة.</p>
+<div class="row r" id="mem"></div>
+<div class="out r" id="memo">int a[6] = {1, 2, 34, 56, 24, 14};</div>
+<div class="g r">
+<pre>int a[6] = {1,2,34,56,24,14};
+int n[]  = {1,2,3,4,5,6};   // 6 عناصر تلقائياً</pre>
+<pre>int b[5] = {1,2};  // الباقي أصفار
+const int size = 10; int c[size];</pre>
+</div>
+<div class="g r"><div class="card"><h3>صيغة التصريح</h3><p><code>النوع اسم[الحجم];</code> الحجم ثابت، والدليل الأول 0 والأخير <code>الحجم-1</code>. الخروج عن هذا المدى لا ينبّه المترجم لكنه يفسد الذاكرة.</p></div><div class="card"><h3>الثوابت</h3><p>الكلمة <code>const</code> تثبّت قيمة الحجم، ويجب إعطاؤها قيمة عند التصريح ولا تتغيّر بعدها.</p></div></div>
+<p class="r mu">مثال: قراءة عناصر من لوحة المفاتيح، ثم حساب المجموع والمتوسط وأكبر وأصغر قيمة.</p>
+<pre class="r">const int size = 5;
+int a[size], sum = 0;
+for (int i = 0; i &lt; size; i++) { cout &lt;&lt; "a[" &lt;&lt; i &lt;&lt; "]="; cin &gt;&gt; a[i]; }
+int max = a[0], min = a[0];
+for (int i = 0; i &lt; size; i++) {
+  sum += a[i];
+  if (a[i] &gt; max) max = a[i];
+  if (a[i] &lt; min) min = a[i];
+}
+cout &lt;&lt; "avg = " &lt;&lt; (float)sum / size &lt;&lt; " max = " &lt;&lt; max &lt;&lt; " min = " &lt;&lt; min;</pre>
+<div class="o r"><b>▶ المخرجات Output</b><pre>a[0]=4
+a[1]=9
+a[2]=2
+a[3]=7
+a[4]=5
+avg = 5.4 max = 9 min = 2</pre></div>
+
+</section>
+
+<section class="s" id="s4">
+<h2 class="r"><small>03 / الأنواع</small>أحادية البعد، محرفية، وثنائية الأبعاد</h2>
+<div class="g r">
+<div class="card"><h3>محرفية: char</h3><div class="row" id="chr"></div><pre>char str1[] = "first";
+// 6 خانات: 5 حروف + '\0'</pre></div>
+<div class="card"><h3>ثنائية الأبعاد: جدول</h3><div class="row" style="flex-direction:column;align-items:center"><div class="row"><div class="cell"><small>[0][0]</small><b>2</b></div><div class="cell"><small>[0][1]</small><b>4</b></div></div><div class="row"><div class="cell"><small>[1][0]</small><b>5</b></div><div class="cell"><small>[1][1]</small><b>9</b></div></div></div><pre>int a[2][2] = {{2,4},{5,9}};</pre></div>
+</div>
+<p class="r mu">ملاحظة: <code>cin &gt;&gt; str</code> يتوقف عند أول فراغ، فإدخال «hello there» يخزّن «hello» فقط.</p>
+<p class="r mu">مثال: قراءة سلسلة وطباعتها حرفاً حرفاً حتى الوصول إلى الحرف الصفري.</p>
+<pre class="r">char str1[10], str2[] = "first program";
+cin &gt;&gt; str1;                      // "hello there" -&gt; hello
+cout &lt;&lt; str1 &lt;&lt; "\n" &lt;&lt; str2 &lt;&lt; "\n";
+for (int i = 0; str2[i] != '\0'; i++)
+  cout &lt;&lt; str2[i] &lt;&lt; " ";           // f i r s t ...</pre>
+<div class="o r"><b>▶ المخرجات Output</b><pre>hello there          ← إدخال المستخدم
+hello
+first program
+f i r s t   p r o g r a m</pre></div>
+
+<p class="r mu">مثال: قراءة مصفوفة ثنائية ثم تحويلها إلى منقولها (الصفوف تصبح أعمدة).</p>
+<pre class="r">const int R = 3, C = 2;
+int a[R][C], b[C][R];
+for (int i = 0; i &lt; R; i++)
+  for (int j = 0; j &lt; C; j++) { cout &lt;&lt; "a[" &lt;&lt; i &lt;&lt; "][" &lt;&lt; j &lt;&lt; "]="; cin &gt;&gt; a[i][j]; }
+for (int i = 0; i &lt; R; i++)
+  for (int j = 0; j &lt; C; j++) b[j][i] = a[i][j];
+for (int i = 0; i &lt; C; i++) {
+  for (int j = 0; j &lt; R; j++) cout &lt;&lt; b[i][j] &lt;&lt; " ";
+  cout &lt;&lt; "\n";
+}</pre>
+<div class="o r"><b>▶ المخرجات Output</b><pre>a[0][0]=1
+a[0][1]=2
+a[1][0]=3
+a[1][1]=4
+a[2][0]=5
+a[2][1]=6
+1 3 5
+2 4 6</pre></div>
+
+</section>
+
+<section class="s" id="s5">
+<h2 class="r"><small>04 / مثال عملي</small>الفرز الفقاعي Bubble Sort</h2>
+<div class="row r" id="bs"></div>
+<div class="out r" id="bm"></div>
+<div class="row r"><button class="btn" id="bstep">خطوة ▶</button><button class="btn" id="bplay">تشغيل</button><button class="btn" id="brst">إعادة</button><span class="tag" id="bh">hold = —</span></div>
+<p class="r">لمصفوفة من n عنصراً نحتاج حتى n-1 مروراً. في كل مرور يستقر أكبر عنصر متبقٍّ في موضعه (الخانات الخضراء) فنقصّر المقارنات بمقدار واحد. ولماذا <code>hold</code>؟ لأن <code>a[i]=a[i+1]; a[i+1]=a[i];</code> تُضيع القيمة الأولى.</p>
+<pre class="r">#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+int main() {
+  const int size = 10;
+  int a[size], hold;
+  for (int i = 0; i &lt; size; i++) { cout &lt;&lt; setw(5) &lt;&lt; "a[" &lt;&lt; i &lt;&lt; "]="; cin &gt;&gt; a[i]; }
+  for (int pass = 1; pass &lt; size; pass++)
+    for (int i = 0; i &lt; size - pass; i++)
+      if (a[i] &gt; a[i+1]) { hold = a[i]; a[i] = a[i+1]; a[i+1] = hold; }
+  for (int i = 0; i &lt; size; i++) cout &lt;&lt; setw(5) &lt;&lt; a[i];
+  return 0;
+}</pre>
+<div class="o r"><b>▶ المخرجات Output</b><pre>a[0]=9   a[1]=4   a[2]=7   a[3]=1   a[4]=8
+a[5]=3   a[6]=10  a[7]=2   a[8]=6   a[9]=5      ← إدخال
+    1    2    3    4    5    6    7    8    9   10</pre></div>
+
+</section>
+
+<section class="s" id="s6">
+<h2 class="r"><small>05 / المحور الثاني: Records</small>حين تعجز المصفوفات</h2>
+<p class="r">بيانات الطالب أنواعها مختلفة، والمصفوفة لا تقبل إلا نوعاً واحداً. فنعرّف نمطاً جديداً بالكلمة <code>struct</code>:</p>
+<div class="row r"><span class="tag">char name[20]</span><span class="tag">int a, b, c</span><span class="tag">float m</span></div>
+<div class="g r">
+<pre>struct stud {
+  char name[20];
+  int a, b, c;
+  float m;
+};</pre>
+<pre>struct Time {
+  int h, m, s;
+};
+Time t[10]; // مصفوفة سجلات</pre>
+</div>
+<p class="r">السجل يُعرَّف مرة واحدة كنمط ثم نصرّح بمتغيّرات منه. حقوله تُخزَّن متتابعة، فحجم <code>Time</code> من ثلاثة <code>int</code> هو 12 بايت. (سمّيناه <code>Time</code> بحرف كبير لتفادي التعارض مع الدالة <code>time</code> في المكتبة القياسية.)</p>
+<pre class="r">#include &lt;iostream&gt;
+using namespace std;
+struct Time { int h, m, s; };
+int main() {
+  Time t1, *t2;
+  t1.h = 10; t1.m = 37; t1.s = 49;
+  cout &lt;&lt; t1.h &lt;&lt; ":" &lt;&lt; t1.m &lt;&lt; ":" &lt;&lt; t1.s &lt;&lt; "pm\n";
+  t2 = &amp;t1;
+  cout &lt;&lt; t2-&gt;h &lt;&lt; ":" &lt;&lt; t2-&gt;m &lt;&lt; ":" &lt;&lt; t2-&gt;s &lt;&lt; "pm\n";
+  return 0;
+}</pre>
+<div class="o r"><b>▶ المخرجات Output</b><pre>10:37:49pm
+10:37:49pm</pre></div>
+
+</section>
+
+<section class="s" id="s7">
+<h2 class="r"><small>06 / التعامل مع السجلات</small>النقطة <code>.</code> والمؤشر <code>-&gt;</code></h2>
+<div class="row r" style="align-items:flex-end"><div class="card" style="direction:ltr"><div class="mu" style="font:12px var(--mono)">Time t1</div><div class="row" id="st"></div></div><div class="ptr">Time *t2 = &amp;t1<br>↑ يشير إلى t1</div></div>
+<div class="row r" id="sb"></div>
+<div class="out r" id="so">t1.h = 10; t1.m = 37; t1.s = 49;</div>
+<div class="g r">
+<pre>struct date { int day, month, year;
+              Time t; };   // سجل مركّب
+date d; d.t.h = 11;</pre>
+<pre>const Time noon = {12, 0, 0}; // سجل ثابت
+v = d;  // إسناد سجل لسجل</pre>
+</div>
+<p class="r">تمرير السجل بالقيمة ينسخه كاملاً. أما تمريره بالمرجع <code>&amp;</code> فيعمل على الأصل دون نسخ، ويُضاف <code>const</code> إذا كانت الدالة للقراءة فقط.</p>
+<pre class="r">void inputTime(Time &amp;t) { t.h = 10; t.m = 37; t.s = 49; }
+void printTime(const Time &amp;t) { cout &lt;&lt; t.h &lt;&lt; ":" &lt;&lt; t.m &lt;&lt; ":" &lt;&lt; t.s; }
+int main() { Time t; inputTime(t); printTime(t); }   // 10:37:49</pre>
+<div class="o r"><b>▶ المخرجات Output</b><pre>10:37:49</pre></div>
+
+<p class="r mu">سجل مركّب، وسجل عبر مؤشر مع <code>new</code>:</p>
+<pre class="r">struct date { int day, month, year; Time t; };
+void writedate(date &amp;d) {
+  cout &lt;&lt; d.day &lt;&lt; "/" &lt;&lt; d.month &lt;&lt; "/" &lt;&lt; d.year &lt;&lt; " "
+       &lt;&lt; d.t.h &lt;&lt; ":" &lt;&lt; d.t.m &lt;&lt; ":" &lt;&lt; d.t.s;
+}
+int main() {
+  date d = {23, 9, 1393, {11, 14, 59}};
+  writedate(d);                  // 23/9/1393 11:14:59
+  date *p = new date;
+  cin &gt;&gt; p-&gt;day &gt;&gt; p-&gt;month &gt;&gt; p-&gt;year;
+  delete p;
+}</pre>
+<div class="o r"><b>▶ المخرجات Output</b><pre>23/9/1393 11:14:59
+(ثم ينتظر إدخال اليوم والشهر والسنة)</pre></div>
+
+</section>
+
+<section class="s" id="s8">
+<h2 class="r"><small>07 / تطبيق متقدم</small>مصفوفة سجلات وتمريرها للدوال</h2>
+<div class="g r">
+<pre>#include &lt;iostream&gt;
+using namespace std;
+struct stud { char name[20]; int a, b, c; float m; };
+void readstud(stud[], const int);
+void sortstud(stud[], const int);
+void writestud(stud[], const int);
+int main() {
+  const int d = 3;
+  stud s[d];
+  readstud(s, d); sortstud(s, d); writestud(s, d);
+  return 0;
+}</pre>
+<pre>void readstud(stud s[], const int d) {
+  for (int i = 0; i &lt; d; i++) {
+    cout &lt;&lt; "name: "; cin &gt;&gt; s[i].name;
+    cin &gt;&gt; s[i].a &gt;&gt; s[i].b &gt;&gt; s[i].c;
+    s[i].m = (s[i].a + s[i].b + s[i].c) / 3.0;
+  }
+}
+void sortstud(stud s[], const int d) {
+  stud w;
+  for (int i = 0; i &lt; d; i++)
+    for (int j = 0; j &lt; d - i - 1; j++)
+      if (s[j].m &gt; s[j+1].m)
+        { w = s[j]; s[j] = s[j+1]; s[j+1] = w; }
+}
+void writestud(stud s[], const int d) {
+  for (int i = 0; i &lt; d; i++)
+    cout &lt;&lt; i &lt;&lt; "-" &lt;&lt; s[i].name &lt;&lt; " " &lt;&lt; s[i].m &lt;&lt; "\n";
+}</pre>
+</div>
+<p class="r mu">نفس الفرز الفقاعي، لكن التبديل هنا يتم لسجل كامل عبر <code>w</code>. وقد استُخدمت <code>3.0</code> لتفادي القسمة الصحيحة.</p>
+<p class="r mu">مثال على التشغيل: ثلاثة طلاب (الاسم، ثم الدرجات الثلاث)، والناتج مرتّب تصاعدياً حسب المعدّل:</p>
+<div class="o r"><b>▶ المخرجات Output</b><pre>ali  80 90 70    -&gt;  m = 80
+sara 90 95 100   -&gt;  m = 95
+omar 60 70 50    -&gt;  m = 60
+---- output ----
+0-omar 60
+1-ali 80
+2-sara 95</pre></div>
+</section>
+
+<section class="s" id="s9">
+<h2 class="r"><small>08 / المقارنة الحاسمة</small>المصفوفات مقابل السجلات</h2>
+<div class="r" style="overflow-x:auto"><table>
+<tr><th></th><th>المصفوفات Arrays</th><th>السجلات Structs</th></tr>
+<tr><td>التعريف</td><td>مُعرَّفة مسبقاً في اللغة</td><td>يعرّفها المبرمج</td></tr>
+<tr><td>التجانس</td><td>متجانسة: نوع واحد</td><td>غير متجانسة: أنواع مختلفة</td></tr>
+<tr><td>الوصول</td><td>بالدليل <code>a[i]</code></td><td>باسم الحقل <code>t.h</code> أو <code>p-&gt;h</code></td></tr>
+<tr><td>التمرير للدوال</td><td>بالمرجع فقط (عنوان البداية)</td><td>بالقيمة افتراضياً، أو بالمرجع/المؤشر</td></tr>
+<tr><td>الإسناد</td><td>لا تُسنَد مصفوفة إلى أخرى مباشرة</td><td>يمكن <code>v = d</code></td></tr><tr><td>مثال</td><td>درجات 30 طالباً</td><td>بيانات طالب واحد</td></tr></table></div>
+<div class="g r"><div class="card"><h3>اختر المصفوفة إذا…</h3><p>كل العناصر من نوع واحد وتريد المرور عليها بحلقة: درجات، أرقام، حروف.</p></div><div class="card"><h3>اختر السجل إذا…</h3><p>الكيان له صفات مختلفة الأنواع: طالب، موظف، تاريخ، كتاب.</p></div></div>
+</section>
+
+<section class="s" id="s10">
+<h2 class="r"><small>09 / الخاتمة</small>ما الذي تعلمناه؟</h2>
+<div class="g r">
+<div class="card"><h3>المصفوفات</h3><p>خانات متتالية متجانسة، دليلها من 0 إلى N-1، والسلسلة تنتهي بـ <code>'\0'</code>.</p></div>
+<div class="card"><h3>السجلات</h3><p>تجمع أنواعاً مختلفة في كيان واحد، وتُقرأ حقولها بالنقطة أو بالسهم.</p></div>
+<div class="card"><h3>معاً</h3><p>مصفوفة سجلات = قاعدة بيانات صغيرة يمكن فرزها وتمريرها للدوال.</p></div>
+</div>
+<h2 class="r" style="text-align:center;color:var(--green)">شكراً لكم، والنقاش مفتوح</h2>
+<div class="card r"><h3>تمارين للتطبيق</h3><p>١) اقرأ 10 أعداد واطبعها بالعكس. ٢) احسب مجموع قطر مصفوفة 3×3. ٣) عرّف سجل كتاب (عنوان، سنة، سعر) وافرز مصفوفة منه حسب السعر.</p></div>
+</section>
+
+<div id="nav"><a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a><a href="#s5">5</a><a href="#s6">6</a><a href="#s7">7</a><a href="#s8">8</a><a href="#s9">9</a><a href="#s10">10</a></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const S=[...document.querySelectorAll('.s')],$=id=>document.getElementById(id),L=[...document.querySelectorAll('#nav a')];let c=0;
+S.forEach(s=>[...s.children].forEach((e,i)=>e.style.setProperty('--i',Math.min(i,8))));
+function go(n,u){c=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>s.classList.toggle('on',i==c));L.forEach((a,i)=>a.classList.toggle('cur',i==c));$('pb').style.width=(c+1)/S.length*100+'%';$('cnt').textContent=(c+1)+' / '+S.length;window.__p=c;document.body.dataset.p=c;window.say&&window.say(c);scrollTo(0,0);if(!u)try{history.replaceState(null,'','#s'+(c+1))}catch(e){}}
+L.forEach((a,i)=>a.onclick=e=>{e.preventDefault();go(i)});$('pv').onclick=()=>go(c-1);$('nx').onclick=()=>go(c+1);
+document.onkeydown=e=>{if(['ArrowLeft','PageDown'].includes(e.key))go(c+1);else if(['ArrowRight','PageUp'].includes(e.key))go(c-1)};
+let tx=0;document.ontouchstart=e=>tx=e.touches[0].clientX;document.ontouchend=e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>90&&!e.target.closest('pre,table'))go(c+(d<0?1:-1))};
+const cell=(l,v,x='',d=0,e='')=>`<div class="cell ${x}" style="animation-delay:${d}s"><small>${l}</small><b>${v}</b>${e}</div>`;
+if(!window.THREE)$('hero').innerHTML='{ '.concat([1,2,34,56,24,14].map((v,i)=>cell('['+i+']',v,'',i*.12)).join(''),' }');
+const M=[1,2,34,56,24,14];
+$('mem').innerHTML=M.map((v,i)=>cell('a['+i+']',v,'',i*.15,'<i>0x'+(4096+4*i).toString(16)+'</i>')).join('');
+$('mem').onclick=e=>{const k=e.target.closest('.cell');if(!k)return;const i=[...$('mem').children].indexOf(k);[...$('mem').children].forEach(x=>x.classList.remove('hl'));k.classList.add('hl');$('memo').textContent='a['+i+'] = '+M[i]+'  →  address = 0x1000 + '+i+' × sizeof(int) = 0x'+(4096+4*i).toString(16)}
+$('chr').innerHTML=['f','i','r','s','t','\\0'].map((v,i)=>cell('['+i+']',v,i==5?'nul':'',i*.1)).join('');
+let A,pass,i,done,tm;
+function drawB(j,msg,hold){$('bs').innerHTML=A.map((v,k)=>cell('a['+k+']',v,(k==j||k==j+1?'hl ':'')+(done||k>=A.length-pass+1?'ok':''))).join('');$('bm').textContent=msg;$('bh').textContent='hold = '+hold}
+function rst(){clearInterval(tm);$('bplay').textContent='تشغيل';A=[34,2,56,14,1,24];pass=1;i=0;done=false;drawB(-1,'اضغط «خطوة» لبدء المرور الأول','—')}
+function step(){if(done)return;let m,h='—';if(A[i]>A[i+1]){h=A[i];m='a['+i+']='+A[i]+' > a['+(i+1)+']='+A[i+1]+' → تبديل عبر hold';[A[i],A[i+1]]=[A[i+1],A[i]]}else m='a['+i+']='+A[i]+' ≤ a['+(i+1)+']='+A[i+1]+' → لا تبديل';const j=i;i++;if(i>=A.length-pass){pass++;i=0;if(pass>=A.length){done=true;clearInterval(tm);m+='  ✔ تم الفرز'}}drawB(j,m,h)}
+$('bstep').onclick=step;$('brst').onclick=rst;$('bplay').onclick=()=>{if(tm&&$('bplay').textContent=='إيقاف'){clearInterval(tm);$('bplay').textContent='تشغيل'}else{$('bplay').textContent='إيقاف';tm=setInterval(step,800)}};rst();
+const F={h:10,m:37,s:49};
+$('st').innerHTML=Object.keys(F).map((k,n)=>cell('int '+k,F[k],'',n*.12).replace('class="cell','id="f'+k+'" class="cell')).join('');
+$('sb').innerHTML=['t1.h','t1.m','t1.s','t2-&gt;h','t2-&gt;m','t2-&gt;s'].map(t=>`<button class="btn" style="font-family:var(--mono)">${t}</button>`).join('');
+$('sb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.textContent,k=t.slice(-1),p=t.includes('->');for(const x in F)$('f'+x).classList.remove('hl');$('f'+k).classList.add('hl');$('so').textContent=t+' = '+F[k]+(p?'   // (*t2).'+k+' عبر العنوان &t1':'   // الوصول المباشر')}
+
+(function(){try{if(!window.THREE)return;const T=THREE,PR=Math.min(devicePixelRatio||1,2);
+const tips=["أهلاً! أنا بايت 🤖 سأرافقك من المتغير المفرد إلى هياكل البيانات.","مئة متغيّر؟ لا شكراً! مصفوفة واحدة وحلقة تكفيان.","كل مكعب خانة في الذاكرة. اضغط على أي خانة لترى عنوانها!","السلسلة النصية تنتهي بحرف صفري خفي «\\0» فلا تنسَه.","في كل مرور تطفو أكبر قيمة إلى النهاية. جرّب زر «خطوة»!","الصندوق يضم أنواعاً مختلفة في سجل واحد: هذا هو الـ struct.","النقطة للمتغيّر، والسهم للمؤشر. جرّب الأزرار!","هنا تلتقي المصفوفة بالسجل: مصفوفة من الطلاب.","المصفوفة تكرار لنوع واحد، والسجل تركيب لأنواع شتى.","سعدتُ برفقتكم! هل من أسئلة؟"];
+const bb=$('bb');let ty;window.say=i=>{clearInterval(ty);const s=tips[i],h=bb;window.__tk=performance.now()+s.length*26+300;h.textContent='';h.classList.add('show');let k=0;ty=setInterval(()=>{h.textContent=s.slice(0,++k);if(k>=s.length){clearInterval(ty);setTimeout(()=>h.classList.remove('show'),5500)}},26)};
+const R=new T.WebGLRenderer({canvas:$('cv'),alpha:true,antialias:true});R.setPixelRatio(PR);
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(50,1,.1,200);sc.add(new T.AmbientLight(0xffffff,.75));const dl=new T.DirectionalLight(0xffffff,.9);dl.position.set(5,8,10);sc.add(dl);
+function tex(a,b,col){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#161B22';g.fillRect(0,0,128,128);g.strokeStyle=col;g.lineWidth=7;g.strokeRect(4,4,120,120);g.fillStyle=col;g.textAlign='center';g.font='bold '+(a.length>3?40:56)+'px monospace';g.fillText(a,64,74);g.fillStyle='#8B949E';g.font='19px monospace';g.fillText(b,64,106);return new T.CanvasTexture(c)}
+const cubes=[];function cube(a,b,col,hex,x,y,d,s){const m=new T.Mesh(new T.BoxGeometry(1.6,1.6,1.6),new T.MeshStandardMaterial({map:tex(a,b,col),roughness:.5}));m.add(new T.LineSegments(new T.EdgesGeometry(m.geometry),new T.LineBasicMaterial({color:hex})));m.userData={tx:x,ty:y,d:d,s:new T.Vector3((Math.random()-.5)*40,(Math.random()-.5)*26+8,-8-Math.random()*20),i:cubes.length};m.position.copy(m.userData.s);sc.add(m);cubes.push(m)}
+[1,2,34,56,24,14].forEach((v,i)=>cube(String(v),'a['+i+']','#3FB950',0x3FB950,(i-2.5)*2.15,-1.4,.2+i*.18));
+const box=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(7.4,2.8,2.8)),new T.LineBasicMaterial({color:0x58A6FF}));box.position.set(0,3.6,0);box.scale.setScalar(.01);sc.add(box);
+[['10','int h','#58A6FF',0x58A6FF],['ali','char[]','#f0883e',0xf0883e],['95','float m','#db61a2',0xdb61a2]].forEach((q,i)=>cube(q[0],q[1],q[2],q[3],(i-1)*2.3,3.6,1.6+i*.2));
+const N=160,pg=new T.BufferGeometry(),pa=new Float32Array(N*3);for(let i=0;i<N*3;i++)pa[i]=(Math.random()-.5)*(i%3==2?30:60);pg.setAttribute('position',new T.BufferAttribute(pa,3));const pts=new T.Points(pg,new T.PointsMaterial({color:0x58A6FF,size:.12,transparent:true,opacity:.6}));sc.add(pts);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
+cam.position.set(0,2,40);const lk=new T.Vector3(0,1,0),tp=new T.Vector3(),tl=new T.Vector3(),cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+// mascot (anime chibi)
+const R2=new T.WebGLRenderer({canvas:$('mc'),alpha:true,antialias:true});R2.setPixelRatio(PR);R2.setSize(112,112,false);const s2=new T.Scene(),c2=new T.PerspectiveCamera(32,1,.1,60);c2.position.set(0,-.5,10.5);c2.lookAt(0,-.5,0);s2.add(new T.AmbientLight(0xffffff,.9));const l2=new T.DirectionalLight(0xffffff,.8);l2.position.set(3,5,8);s2.add(l2);
+const TM=(c,e)=>new T.MeshToonMaterial({color:c,emissive:e||0}),SK=0xffe1cf,HR=0x58A6FF,HD=0x2f81f7,sp=new T.SphereGeometry(1,28,24);
+const mk=(g,m,x,y,z,sx,sy,sz)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);if(sx)o.scale.set(sx,sy,sz);return o};
+function eyeTex(){const c=document.createElement('canvas');c.width=128;c.height=160;const g=c.getContext('2d'),E=(x,y,a,b)=>{g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fill()};g.fillStyle='#fff';E(64,88,52,64);const gr=g.createLinearGradient(0,34,0,150);gr.addColorStop(0,'#1f6f35');gr.addColorStop(.5,'#3FB950');gr.addColorStop(1,'#58A6FF');g.fillStyle=gr;E(64,96,40,54);g.fillStyle='#0b1a12';E(64,100,19,29);g.fillStyle='#fff';E(46,70,12,15);E(80,126,7,8);g.strokeStyle='#1a1230';g.lineWidth=10;g.lineCap='round';g.beginPath();g.moveTo(8,56);g.quadraticCurveTo(64,4,120,40);g.stroke();return new T.CanvasTexture(c)}
+const rb=new T.Group(),hd=new T.Group();hd.position.y=.15;
+hd.add(mk(sp,TM(SK),0,0,0,1.05,.95,1),mk(sp,TM(HD),0,.1,-.25,1.2,1.12,1));
+const cap=mk(new T.SphereGeometry(1.1,32,20,0,Math.PI*2,0,Math.PI*.42),TM(HR),0,.12,-.02);cap.rotation.x=-.3;hd.add(cap);
+[-.72,-.38,-.05,.3,.65].forEach((x,i)=>{const c=mk(new T.ConeGeometry(.21,.6+(i%2)*.12,8),TM(HR),x,.62,Math.sqrt(Math.max(.2,1-(x/1.05)**2))*.95+.04);c.rotation.z=Math.PI;c.rotation.y=-x*.5;hd.add(c)});
+const tails=[];[-1,1].forEach(s=>{const g=new T.Group();g.position.set(s*1.0,.5,-.45);g.add(mk(sp,TM(HR),s*.12,-.85,0,.32,1,.32),mk(sp,TM(0x3FB950,0x3FB950),0,0,0,.15,.15,.15));hd.add(g);tails.push(g)});
+const hp=new T.Mesh(new T.TorusGeometry(1.15,.07,8,40,Math.PI),TM(0x30363d));hp.position.y=.05;hd.add(hp);
+[-1,1].forEach(s=>{const c=mk(new T.CylinderGeometry(.3,.3,.2,18),TM(0x3FB950,0x1f6f35),s*1.12,0,0);c.rotation.z=Math.PI/2;hd.add(c)});
+const ahg=new T.Group();ahg.position.set(0,1,.1);ahg.add(mk(new T.ConeGeometry(.08,.5,6),TM(HR),0,.25,0));hd.add(ahg);
+const em=new T.MeshBasicMaterial({map:eyeTex(),transparent:true,side:T.DoubleSide}),ep=new T.PlaneGeometry(.52,.65),eL=new T.Mesh(ep,em),eR=new T.Mesh(ep,em);eL.position.set(-.43,-.08,.94);eL.rotation.y=-.28;eR.position.set(.43,-.08,.94);eR.rotation.y=.28;eR.scale.x=-1;hd.add(eL,eR);
+[-1,1].forEach(s=>{const b=new T.Mesh(new T.CircleGeometry(.14,16),new T.MeshBasicMaterial({color:0xff8fa3,transparent:true,opacity:.55}));b.position.set(s*.58,-.42,.76);b.rotation.y=s*.55;hd.add(b)});
+const sm=new T.Mesh(new T.TorusGeometry(.1,.02,6,16,Math.PI),TM(0xb4545f));sm.position.set(0,-.36,.92);sm.rotation.z=Math.PI;const mo=mk(sp,TM(0x6b1f2a),0,-.42,.92,.06,.04,.03);mo.visible=false;hd.add(sm,mo);
+const body=mk(sp,TM(0x21262d),0,-1.55,0,.72,.7,.5);rb.add(body,mk(new T.BoxGeometry(.26,.26,.05),TM(0x3FB950,0x3FB950),0,-1.5,.5),hd);
+const arm=s=>{const g=new T.Group();g.position.set(s*.85,-1.25,0);g.add(mk(sp,TM(0x21262d),0,-.4,0,.2,.5,.2),mk(sp,TM(SK),0,-.92,0,.17,.17,.17));rb.add(g);return g},aLg=arm(-1),aRg=arm(1);
+s2.add(rb);
+$('mas').style.display='flex';$('mc').onclick=()=>window.say(window.__p||0);
+const t0=performance.now();let wasP=-1;
+function loop(){const t=(performance.now()-t0)/1000,a=innerWidth/innerHeight,Z=Math.max(14,13/(.93*a)),p=window.__p||0;
+if(p==0)tp.set(Math.sin(t*.3)*5+mx*3,2-my*2,Z);else if(p<5)tp.set(mx*3,-.5-my*2,Z*.85);else if(p<8)tp.set(mx*3,3.6-my*2,Z*.85);else tp.set(mx*3,1,Z*1.1);
+tl.set(0,p==0?1:p<5?-1:p<8?3.6:1,0);if(t<3.2)tp.z+=(3.2-t)*6;cam.position.lerp(tp,.04);lk.lerp(tl,.05);cam.lookAt(lk);
+cubes.forEach(m=>{const u=m.userData,e=cl((t-u.d)/1.8,0,1),k=1-Math.pow(1-e,3);m.position.set(u.s.x+(u.tx-u.s.x)*k,u.s.y+(u.ty-u.s.y)*k+Math.sin(t*1.6+u.i)*.12*e,u.s.z*(1-k));m.rotation.set((1-k)*5,(1-k)*7+Math.sin(t*.6+u.i)*.25*e,(1-k)*3)});
+box.scale.setScalar(cl((t-1.8)/1.2,.01,1));box.rotation.y=Math.sin(t*.5)*.12;pts.rotation.y=t*.02;
+rb.position.y=Math.sin(t*2)*.08;hd.rotation.y=mx*.7;hd.rotation.x=my*.4;hd.rotation.z=Math.sin(t*1.3)*.03;aRg.rotation.z=t<4?2.4+Math.sin(t*8)*.35:.15+Math.sin(t*1.2)*.04;aLg.rotation.z=-.15-Math.sin(t*1.2)*.04;tails.forEach((g,i)=>g.rotation.z=(i?1:-1)*.1+Math.sin(t*2+i*1.7)*.12);ahg.rotation.z=-.3+Math.sin(t*3)*.18;const bl=(t%3.6)<.13?.08:1;eL.scale.y=eR.scale.y=bl;const tk=performance.now()<(window.__tk||0);mo.visible=tk;sm.visible=!tk;if(tk)mo.scale.set(.06+.02*Math.sin(t*22),.03+.07*Math.abs(Math.sin(t*18)),.03);
+cubes.forEach(m=>m.visible=p==0);box.visible=p==0;R.render(sc,cam);R2.render(s2,c2);requestAnimationFrame(loop)}loop();
+}catch(e){console.warn(e)}})();
+go(+((location.hash.match(/s(\d+)/)||[])[1]||1)-1,1);
+</script>
+</body>
+</html>
